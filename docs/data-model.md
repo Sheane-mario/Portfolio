@@ -505,6 +505,8 @@ Rendering rule:
 | `credentialId` | nullable string | No | No | Public only if intentionally supplied |
 | `verificationUrl` | nullable string | No | No | HTTPS URL |
 | `contextMarkdown` | nullable text | No | Yes | Why it matters/what was learned |
+| `certificateImageUrl` | nullable string | No | Yes | Temporary HTTPS-only bridge until controlled media upload is implemented |
+| `imageAltText` | nullable string | No | Yes | Required descriptive text when the URL bridge is published |
 | `imageId` | nullable UUID | No | Yes | Relation to `MediaAsset` |
 | `displayOrder` | integer | Yes | Yes | |
 | `status` | enum | Yes | Yes | |
@@ -512,6 +514,10 @@ Rendering rule:
 | audit/version fields | — | Yes | Yes | |
 
 Certifications do not need a slug or detail route in v1. If dedicated detail pages are added later, introduce a slug through a migration and redirect-safe rollout.
+
+During the URL-bridge phase, publication requires `certificateImageUrl` and
+`imageAltText`; a populated controlled `imageId` may supersede the URL after
+the media workflow is implemented.
 
 ## 12. Blog
 

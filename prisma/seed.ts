@@ -300,17 +300,34 @@ async function main() {
   await prisma.certification.upsert({
     where: { id: ids.certification },
     update: {
-      title: "Sample Certification Draft",
+      title: "Sample Technical Certification",
       issuer: "Example Learning Platform",
-      status: PublishStatus.DRAFT,
+      issueDate: new Date("2025-11-15T00:00:00.000Z"),
+      verificationUrl: "https://example.com/credentials/sample",
+      certificateImageUrl:
+        "https://placehold.co/1200x850/111713/d8e2dc?text=Sample+Certificate",
+      imageAltText:
+        "Sample technical certification issued by Example Learning Platform",
+      contextMarkdown:
+        "A sample credential demonstrating the public certification card and CMS publishing workflow.",
+      displayOrder: 0,
+      status: PublishStatus.PUBLISHED,
+      publishedAt: new Date("2026-01-22T00:00:00.000Z"),
     },
     create: {
       id: ids.certification,
-      title: "Sample Certification Draft",
+      title: "Sample Technical Certification",
       issuer: "Example Learning Platform",
+      issueDate: new Date("2025-11-15T00:00:00.000Z"),
+      verificationUrl: "https://example.com/credentials/sample",
+      certificateImageUrl:
+        "https://placehold.co/1200x850/111713/d8e2dc?text=Sample+Certificate",
+      imageAltText:
+        "Sample technical certification issued by Example Learning Platform",
       contextMarkdown:
-        "A private placeholder showing the certification draft lifecycle.",
-      status: PublishStatus.DRAFT,
+        "A sample credential demonstrating the public certification card and CMS publishing workflow.",
+      status: PublishStatus.PUBLISHED,
+      publishedAt: new Date("2026-01-22T00:00:00.000Z"),
     },
   });
 

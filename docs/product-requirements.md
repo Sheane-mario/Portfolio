@@ -183,7 +183,7 @@ Priority labels:
 | ID | Priority | Requirement |
 | --- | --- | --- |
 | CERT-001 | P0 | Visitors must be able to browse published certifications with title, issuer, issue date, optional credential identifier, optional verification URL, context/description, and certificate image. |
-| CERT-002 | P0 | The owner must be able to upload and replace a certification image stored in PostgreSQL. |
+| CERT-002 | P0 | The owner must be able to configure and replace a temporary HTTPS certificate-image URL with descriptive alternative text. The existing PostgreSQL media relation remains the intended controlled-upload replacement. |
 | CERT-003 | P0 | Certification records must use draft/publish behavior. |
 | CERT-004 | P0 | The public UI must remain useful when a certification has no verification URL or credential identifier. |
 | CERT-005 | P0 | Certificate images must have descriptive alternative text and a controlled full-size viewing experience. |

@@ -318,7 +318,7 @@ Empty states must not reveal drafts or inactive record counts.
 | `/admin/math-journal/[id]/preview` | Owner-only public-layout preview |
 | `/admin/certifications` | Certification list |
 | `/admin/certifications/new` | Create certification |
-| `/admin/certifications/[id]` | Edit certification |
+| `/admin/certifications/[id]/edit` | Edit certification |
 | `/admin/certifications/[id]/preview` | Owner-only public-layout preview |
 | `/admin/blog` | Blog post list |
 | `/admin/blog/new` | Create blog post |

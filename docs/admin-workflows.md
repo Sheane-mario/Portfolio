@@ -503,16 +503,18 @@ Fields:
 - credential ID,
 - verification URL,
 - context Markdown,
-- certificate image and alt text,
+- temporary HTTPS certificate-image URL and alt text,
 - display order,
 - SEO is unnecessary without a detail route.
 
 ### 14.2 Image handling
 
 - Draft may be saved without an image.
-- Publishing requires a valid image and alt text.
-- Preview uses `object-fit: contain` and the public card/lightbox treatment.
-- Replacement follows atomic media workflow.
+- During the URL-bridge phase, publishing requires a valid HTTPS image URL and
+  descriptive alt text.
+- Preview uses `object-fit: contain` and the public card treatment.
+- The database-backed `MediaAsset` relation remains the future replacement for
+  the temporary URL bridge.
 
 ### 14.3 Publish/unpublish/delete
 
