@@ -316,6 +316,7 @@ Rules:
 | `technologies` | string array or related model | No | No | Use normalized trimmed values |
 | `isFeatured` | boolean | Yes | Yes | Defaults false |
 | `displayOrder` | integer | Yes | Yes | |
+| `coverImageUrl` | nullable string | No | No | Temporary HTTPS-only bridge until database media upload is implemented |
 | `coverImageId` | nullable UUID | No | No | Relation to `MediaAsset` |
 | `status` | enum | Yes | Yes | |
 | `publishedAt` | timestamp | No | Yes | |
@@ -334,6 +335,14 @@ Publish validation:
 - Non-empty summary and description.
 - Valid optional URLs.
 - Referenced media exists and has a supported public image format.
+
+Project lifecycle:
+
+- Projects use `DRAFT`, `PUBLISHED`, and `ARCHIVED`.
+- `ARCHIVED` is private, remains editable, and retains `publishedAt`.
+- Public collection and detail queries require `status = PUBLISHED`.
+- `coverImageUrl` is temporary compatibility behavior; a controlled
+  `coverImageId` will supersede it when project media uploads are implemented.
 
 ### 7.2 `ProjectCategory`
 

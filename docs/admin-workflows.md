@@ -80,7 +80,15 @@ DRAFT ───────── Publish ─────────▶ PUBLISH
 DRAFT or PUBLISHED ── confirmed Delete ──▶ permanently removed
 ```
 
-There is no scheduled, archived, or soft-deleted state in v1.
+There is no scheduled or soft-deleted state in v1. Projects additionally
+support `ARCHIVED`; archived projects are private, retained, and editable.
+
+For Projects only:
+
+```text
+DRAFT or PUBLISHED â”€â”€ Archive â”€â”€â–¶ ARCHIVED
+ARCHIVED â”€â”€ Save as draft / Publish â”€â”€â–¶ DRAFT or PUBLISHED
+```
 
 ### 5.2 Create
 
@@ -329,6 +337,9 @@ Rules:
 - Repository URL should be a valid GitHub HTTPS URL for the intended requirement; other source hosts require an explicit future policy.
 - Technology labels are normalized and deduplicated.
 - Featured affects homepage eligibility, not publication.
+- The current Projects module accepts an optional HTTPS cover-image URL until
+  the database-backed project media workflow is implemented.
+- Archiving removes a project from all public pages without deleting it.
 
 ### 10.3 Category management
 

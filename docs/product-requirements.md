@@ -216,12 +216,14 @@ Priority labels:
 
 ### 9.1 Publishing states
 
-- Editorial records use exactly `DRAFT` and `PUBLISHED` in v1.
+- Editorial records use `DRAFT` and `PUBLISHED` in v1, except Projects, which
+  also support `ARCHIVED` for private historical records.
 - Saving a draft does not publish it.
 - Publishing is an explicit owner action.
 - Unpublishing returns a record to `DRAFT`, removes it from all public discovery surfaces, and retains its content and slug.
 - `publishedAt` is set on first publication and may be preserved across later edits and unpublishing unless the owner explicitly republishes as a new date through a future feature.
-- Scheduled and archived states are outside v1.
+- Scheduled publication is outside v1. `ARCHIVED` is available only to
+  Projects and is never publicly visible.
 
 ### 9.2 Slugs
 
