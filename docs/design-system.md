@@ -349,6 +349,11 @@ The Markdown renderer uses a shared `.prose`-equivalent design:
 
 Arbitrary Markdown image embedding is outside v1 unless a controlled media selection flow is designed. Remote images must not be enabled casually because of privacy, reliability, and layout concerns.
 
+Current-reading cards may use an owner-configured HTTPS cover-image URL as a
+temporary bridge. Covers use a stable 3:4 frame, meaningful alternative text,
+and a book icon fallback. The Markdown renderer continues to reject authored
+images.
+
 ## 12. Code presentation
 
 ### 12.1 Inline code

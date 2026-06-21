@@ -1,0 +1,25 @@
+import "server-only";
+
+import { db } from "@/lib/db";
+
+export function getPublicReading() {
+  return db.currentBook.findMany({
+    where: { isActive: true },
+    orderBy: [{ displayOrder: "asc" }, { title: "asc" }, { id: "asc" }],
+  });
+}
+
+export function getAdminReading() {
+  return db.currentBook.findMany({
+    orderBy: [
+      { isActive: "desc" },
+      { displayOrder: "asc" },
+      { title: "asc" },
+      { id: "asc" },
+    ],
+  });
+}
+
+export type PublicReadingEntry = Awaited<
+  ReturnType<typeof getPublicReading>
+>[number];

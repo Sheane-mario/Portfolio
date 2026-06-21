@@ -427,8 +427,10 @@ version and resequences the affected collection transactionally.
 | `title` | string | Yes | |
 | `author` | string | Yes | |
 | `currentSection` | nullable string | No | Chapter, section, or progress text |
-| `learningContext` | nullable text | No | Brief description of work or learning based on the book |
+| `descriptionMarkdown` | nullable text | No | Markdown overview of the book or resource |
+| `learningContext` | nullable text | No | Markdown description of current work or learning based on the book |
 | `referenceUrl` | nullable string | No | HTTPS only |
+| `coverImageUrl` | nullable string | No | Temporary HTTPS-only bridge until controlled media upload is implemented |
 | `isActive` | boolean | Yes | Connect/disconnect state |
 | `displayOrder` | integer | Yes | |
 | audit/version fields | — | Yes | |
@@ -440,6 +442,8 @@ Lifecycle:
 - Inactive records remain admin-visible.
 - Permanent deletion is explicit and irreversible through the normal UI.
 - No `completedAt`, rating, review, or reading-history relationship exists in v1.
+- `coverImageUrl` is a temporary compatibility field and does not permit
+  arbitrary images inside authored Markdown.
 
 ## 10. Math journal
 

@@ -158,11 +158,11 @@ Priority labels:
 | ID | Priority | Requirement |
 | --- | --- | --- |
 | READ-001 | P0 | Visitors must be able to view the books or learning resources the owner is currently reading or following. |
-| READ-002 | P0 | Each entry must support title, author, current chapter or section, brief learning/work context, optional external reference URL, display order, and active state. |
+| READ-002 | P0 | Each entry must support title, author, current chapter or section, a Markdown book description, a Markdown description of current learning/work based on the book, optional external reference URL, optional temporary HTTPS cover-image URL, display order, and active state. |
 | READ-003 | P0 | The owner must be able to connect and disconnect an entry. Disconnecting must immediately remove it from public views while preserving it privately unless explicitly deleted. |
 | READ-004 | P0 | The public product must not present inactive records as a completed-book history. |
 | READ-005 | P0 | The section must provide a thoughtful empty state when no books are active. |
-| READ-006 | P1 | A book-cover image may be added in a later enhancement, subject to the same media rules as other images. |
+| READ-006 | P0 | A temporary HTTPS-only cover-image URL may be configured until controlled database-backed media is implemented; the URL bridge remains subject to the same reliability and privacy cautions as other remote images. |
 
 ### 8.7 Math problem-solving journal
 

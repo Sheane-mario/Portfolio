@@ -20,6 +20,7 @@ export type MarkdownEditorProps = {
   cancelLabel?: string;
   emptyPreview?: string;
   className?: string;
+  showActions?: boolean;
 };
 
 export function MarkdownEditor({
@@ -37,6 +38,7 @@ export function MarkdownEditor({
   cancelLabel = "Cancel edits",
   emptyPreview = "_Preview appears here._",
   className,
+  showActions = true,
 }: MarkdownEditorProps) {
   const generatedId = useId();
   const inputId = `${generatedId}-${name}`;
@@ -87,7 +89,7 @@ export function MarkdownEditor({
         </section>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      {showActions ? <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
           disabled={disabled}
@@ -106,8 +108,7 @@ export function MarkdownEditor({
         <span className="text-sm text-zinc-500" aria-live="polite">
           {isDirty ? "Unsaved Markdown changes" : "Markdown matches saved content"}
         </span>
-      </div>
+      </div> : null}
     </section>
   );
 }
-

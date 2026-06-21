@@ -51,6 +51,11 @@ export default async function AdminLayout({
                   </Link>
                 </li>
                 <li>
+                  <Link className="hover:text-white" href="/admin/reading">
+                    Reading
+                  </Link>
+                </li>
+                <li>
                   <Link className="hover:text-white" href="/admin/social-links">
                     Links
                   </Link>

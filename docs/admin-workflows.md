@@ -408,8 +408,10 @@ Fields:
 - title,
 - author,
 - current chapter/section,
-- learning/work context,
+- Markdown book description,
+- Markdown learning/work context based on the book,
 - optional reference URL,
+- optional temporary HTTPS cover-image URL,
 - display order,
 - active state.
 
@@ -419,7 +421,8 @@ Saving active content updates public Reading and homepage sections.
 
 - Active records are labeled as live.
 - Save action is **Save live changes**.
-- Changes to chapter/section and context appear publicly after success.
+- Changes to chapter/section, book description, current-work context, and cover
+  image appear publicly after success.
 
 ### 12.3 Disconnect
 

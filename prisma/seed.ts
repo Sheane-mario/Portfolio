@@ -228,6 +228,10 @@ async function main() {
       title: "Designing Data-Intensive Applications",
       author: "Martin Kleppmann",
       currentSection: "Part I",
+      descriptionMarkdown:
+        "A practical guide to the ideas behind reliable, scalable, and maintainable data systems.",
+      learningContext:
+        "Reviewing durable data-system design principles for portfolio architecture.",
       isActive: true,
     },
     create: {
@@ -235,6 +239,8 @@ async function main() {
       title: "Designing Data-Intensive Applications",
       author: "Martin Kleppmann",
       currentSection: "Part I",
+      descriptionMarkdown:
+        "A practical guide to the ideas behind reliable, scalable, and maintainable data systems.",
       learningContext:
         "Reviewing durable data-system design principles for portfolio architecture.",
       referenceUrl: "https://dataintensive.net/",

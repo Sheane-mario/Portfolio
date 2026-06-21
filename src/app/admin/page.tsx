@@ -49,6 +49,15 @@ export default function AdminPage() {
           </p>
         </Link>
         <Link
+          href="/admin/reading"
+          className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
+        >
+          <h2 className="text-xl font-semibold">Current reading</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400">
+            Add, update, connect, disconnect, order, and delete current books.
+          </p>
+        </Link>
+        <Link
           href="/admin/cp-accounts"
           className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
         >
