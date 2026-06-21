@@ -4,6 +4,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 
 import {
   AnswerAvailability,
+  BlogStatus,
   CompetitiveProgrammingProvider,
   MathSolutionStatus,
   PrismaClient,
@@ -335,7 +336,16 @@ async function main() {
     where: { slug: "building-a-maintainable-portfolio" },
     update: {
       title: "Building a Maintainable Portfolio",
-      status: PublishStatus.PUBLISHED,
+      excerpt:
+        "Why a portfolio benefits from explicit content models and publishing rules.",
+      bodyMarkdown:
+        "## Start with durable boundaries\n\nA maintainable portfolio separates public content, editorial state, and media access.\n\n> Good boundaries make later features easier to reason about.\n\n```ts\nconst publicPost = status === \"PUBLISHED\";\n```",
+      coverImageUrl:
+        "https://placehold.co/1200x675/111713/d8e2dc?text=Maintainable+Portfolio",
+      seoTitle: "Building a Maintainable Portfolio CMS",
+      seoDescription:
+        "Why explicit content models and publishing rules make a technical portfolio easier to maintain.",
+      status: BlogStatus.PUBLISHED,
       publishedAt: new Date("2026-01-25T00:00:00.000Z"),
     },
     create: {
@@ -344,8 +354,13 @@ async function main() {
       excerpt:
         "Why a portfolio benefits from explicit content models and publishing rules.",
       bodyMarkdown:
-        "## Start with durable boundaries\n\nA maintainable portfolio separates public content, editorial state, and media access.",
-      status: PublishStatus.PUBLISHED,
+        "## Start with durable boundaries\n\nA maintainable portfolio separates public content, editorial state, and media access.\n\n> Good boundaries make later features easier to reason about.\n\n```ts\nconst publicPost = status === \"PUBLISHED\";\n```",
+      coverImageUrl:
+        "https://placehold.co/1200x675/111713/d8e2dc?text=Maintainable+Portfolio",
+      seoTitle: "Building a Maintainable Portfolio CMS",
+      seoDescription:
+        "Why explicit content models and publishing rules make a technical portfolio easier to maintain.",
+      status: BlogStatus.PUBLISHED,
       publishedAt: new Date("2026-01-25T00:00:00.000Z"),
     },
   });

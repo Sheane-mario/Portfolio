@@ -322,7 +322,7 @@ Empty states must not reveal drafts or inactive record counts.
 | `/admin/certifications/[id]/preview` | Owner-only public-layout preview |
 | `/admin/blog` | Blog post list |
 | `/admin/blog/new` | Create blog post |
-| `/admin/blog/[id]` | Edit blog post |
+| `/admin/blog/[id]/edit` | Edit blog post |
 | `/admin/blog/[id]/preview` | Owner-only public-layout preview |
 
 The final implementation may use route groups or intercepting routes internally, but visible URLs and authorization behavior should remain equivalent.

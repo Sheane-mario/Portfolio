@@ -356,6 +356,10 @@ temporary bridge. Covers use a stable 3:4 frame, meaningful alternative text,
 and a book icon fallback. The Markdown renderer continues to reject authored
 images.
 
+Blog cards and article headers may use an owner-configured HTTPS cover-image
+URL as a temporary bridge. They use a stable 16:9 frame, title-derived
+alternative text, and a writing icon fallback.
+
 ## 12. Code presentation
 
 ### 12.1 Inline code

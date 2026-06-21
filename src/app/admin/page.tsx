@@ -76,6 +76,15 @@ export default function AdminPage() {
           </p>
         </Link>
         <Link
+          href="/admin/blog"
+          className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
+        >
+          <h2 className="text-xl font-semibold">Blog</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400">
+            Draft, publish, archive, and edit long-form technical writing.
+          </p>
+        </Link>
+        <Link
           href="/admin/cp-accounts"
           className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
         >

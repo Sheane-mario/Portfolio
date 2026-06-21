@@ -21,6 +21,8 @@ import { getFeaturedProjects } from "@/features/projects/project.repository";
 import { JournalCard } from "@/features/math-journal/journal-card";
 import { JournalDisclaimer } from "@/features/math-journal/journal-disclaimer";
 import { getRecentJournalEntries } from "@/features/math-journal/journal.repository";
+import { BlogCard } from "@/features/blog/blog-card";
+import { getRecentBlogPosts } from "@/features/blog/blog.repository";
 
 export const metadata: Metadata = {
   title: "Technical Portfolio",
@@ -90,10 +92,16 @@ const collections = [
 
 export default async function Home() {
   await connection();
-  const [profile, featuredProjects, recentJournalEntries] = await Promise.all([
+  const [
+    profile,
+    featuredProjects,
+    recentJournalEntries,
+    recentBlogPosts,
+  ] = await Promise.all([
     getProfile(),
     getFeaturedProjects(),
     getRecentJournalEntries(),
+    getRecentBlogPosts(),
   ]);
 
   return (
@@ -151,6 +159,29 @@ export default async function Home() {
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {recentJournalEntries.map((entry) => (
               <JournalCard key={entry.id} entry={entry} />
+            ))}
+          </div>
+        </SectionContainer>
+      ) : null}
+
+      {recentBlogPosts.length ? (
+        <SectionContainer
+          container="wide"
+          eyebrow="BLOG / RECENT"
+          title="Recent notes from the workbench"
+          description="Published writing about software, data, research, and lessons learned while building."
+          action={
+            <Link
+              href="/blog"
+              className="text-sm font-semibold text-accent-strong underline underline-offset-4"
+            >
+              View all posts
+            </Link>
+          }
+        >
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {recentBlogPosts.map((post) => (
+              <BlogCard key={post.id} post={post} />
             ))}
           </div>
         </SectionContainer>

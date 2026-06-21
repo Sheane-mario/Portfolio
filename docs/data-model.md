@@ -529,13 +529,16 @@ the media workflow is implemented.
 | `slug` | string | Yes | Yes | Unique |
 | `excerpt` | text | No | Yes | |
 | `bodyMarkdown` | text | No | Yes | Standard Markdown; LaTeX is not required in v1 blog |
+| `coverImageUrl` | nullable string | No | No | Temporary HTTPS-only bridge until controlled media upload is implemented |
 | `coverImageId` | nullable UUID | No | No | Relation to `MediaAsset` |
-| `status` | enum | Yes | Yes | |
+| `status` | `BlogStatus` enum | Yes | Yes | `DRAFT`, `PUBLISHED`, or `ARCHIVED` |
 | `publishedAt` | timestamp | No | Yes | |
 | SEO fields | — | No | No | |
 | audit/version fields | — | Yes | Yes | |
 
-Tags, authorship relations, comments, reading time persistence, and scheduled publication are outside v1.
+Archived posts are private, retained, editable, and preserve `publishedAt`.
+Tags, authorship relations, comments, reading time persistence, and scheduled
+publication are outside v1.
 
 ## 13. Media assets
 

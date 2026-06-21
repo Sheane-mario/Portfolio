@@ -193,7 +193,7 @@ Priority labels:
 | ID | Priority | Requirement |
 | --- | --- | --- |
 | BLOG-001 | P0 | Visitors must be able to browse published posts in reverse publication order and open stable post detail pages. |
-| BLOG-002 | P0 | Posts must support title, slug, excerpt, Markdown body, draft/published status, publication date, optional cover image, and SEO metadata. |
+| BLOG-002 | P0 | Posts must support title, slug, excerpt, Markdown body, draft/published/archived status, publication date, optional temporary HTTPS cover-image URL, and SEO metadata. |
 | BLOG-003 | P0 | Blog Markdown must support headings, lists, links, blockquotes, tables, code blocks, and inline code. |
 | BLOG-004 | P0 | Draft posts must not appear in public lists, route resolution, sitemap output, feeds, or public metadata. |
 | BLOG-005 | P1 | Blog tags, estimated reading time, and an RSS feed may be introduced after core publishing is stable. |
@@ -216,14 +216,14 @@ Priority labels:
 
 ### 9.1 Publishing states
 
-- Editorial records use `DRAFT` and `PUBLISHED` in v1, except Projects, which
-  also support `ARCHIVED` for private historical records.
+- Editorial records use `DRAFT` and `PUBLISHED` in v1. Projects and blog posts
+  additionally support `ARCHIVED` for private historical records.
 - Saving a draft does not publish it.
 - Publishing is an explicit owner action.
 - Unpublishing returns a record to `DRAFT`, removes it from all public discovery surfaces, and retains its content and slug.
 - `publishedAt` is set on first publication and may be preserved across later edits and unpublishing unless the owner explicitly republishes as a new date through a future feature.
-- Scheduled publication is outside v1. `ARCHIVED` is available only to
-  Projects and is never publicly visible.
+- Scheduled publication is outside v1. `ARCHIVED` is available to Projects and
+  Blog posts and is never publicly visible.
 
 ### 9.2 Slugs
 

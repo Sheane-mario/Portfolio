@@ -530,7 +530,7 @@ Fields:
 - slug,
 - excerpt,
 - Markdown body,
-- optional cover image and alt text,
+- optional temporary HTTPS cover-image URL,
 - SEO title and description.
 
 ### 15.2 Markdown preview
@@ -548,6 +548,8 @@ Fields:
 - Shared editorial lifecycle applies.
 - Publication requires title, slug, excerpt, and body.
 - Published order uses retained `publishedAt`.
+- Archive removes a post from all public routes while retaining it privately
+  and preserving its publication date.
 
 ## 16. Media upload failure matrix
 
