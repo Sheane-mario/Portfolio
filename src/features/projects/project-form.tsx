@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { SafeMarkdown } from "@/components/content/safe-markdown";
+import { MarkdownEditor } from "@/components/content/markdown-editor";
 import { saveProjectAction } from "@/features/projects/project.actions";
 import {
   initialProjectFormState,
@@ -245,33 +245,28 @@ export function ProjectForm({
         </aside>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <div className="admin-field">
-          <label htmlFor="descriptionMarkdown">
-            Description (Markdown)
-          </label>
-          <textarea
-            id="descriptionMarkdown"
-            name="descriptionMarkdown"
-            value={markdown}
-            onChange={(event) => setMarkdown(event.target.value)}
-            rows={24}
-          />
-          <FieldError errors={errors} name="descriptionMarkdown" />
-        </div>
-        <section
-          aria-labelledby="project-preview-title"
-          className="min-w-0 border border-zinc-800 bg-zinc-950 p-5"
-        >
-          <h2
-            id="project-preview-title"
-            className="mb-5 font-mono text-xs tracking-[0.18em] text-emerald-300"
-          >
-            MARKDOWN PREVIEW
-          </h2>
-          <SafeMarkdown>{markdown || "_Preview appears here._"}</SafeMarkdown>
-        </section>
-      </div>
+      <MarkdownEditor
+        name="descriptionMarkdown"
+        label="Description (Markdown)"
+        description="Required before publication. GitHub-flavored Markdown is supported."
+        value={markdown}
+        savedValue={project.descriptionMarkdown ?? ""}
+        onChange={setMarkdown}
+        rows={24}
+        disabled={pending}
+        saveLabel={
+          status === "PUBLISHED"
+            ? project.id
+              ? "Save live changes"
+              : "Create and publish"
+            : status === "ARCHIVED"
+              ? "Save as archived"
+              : project.id
+                ? "Save draft"
+                : "Create draft"
+        }
+        error={errors.descriptionMarkdown}
+      />
 
       <fieldset className="grid gap-6 border border-zinc-800 p-5">
         <legend className="px-2 font-semibold">Links and media</legend>
@@ -384,23 +379,6 @@ export function ProjectForm({
       </div>
 
       <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 pt-6">
-        <button
-          type="submit"
-          disabled={pending}
-          className="min-h-11 rounded-md bg-emerald-300 px-5 py-3 text-sm font-semibold text-zinc-950 disabled:cursor-wait disabled:opacity-60"
-        >
-          {pending
-            ? "Savingâ€¦"
-            : status === "PUBLISHED"
-              ? project.id
-                ? "Save live changes"
-                : "Create and publish"
-              : status === "ARCHIVED"
-                ? "Save as archived"
-                : project.id
-                  ? "Save draft"
-                  : "Create draft"}
-        </button>
         <p className="text-sm text-zinc-500">
           {status === "PUBLISHED"
             ? "Publishing makes this project publicly accessible."

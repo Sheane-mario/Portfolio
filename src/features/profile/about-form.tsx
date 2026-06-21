@@ -2,11 +2,9 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 
-import { SafeMarkdown } from "@/components/content/safe-markdown";
-import {
-  updateAboutAction,
-} from "@/features/profile/profile.actions";
+import { MarkdownEditor } from "@/components/content/markdown-editor";
 import { initialFormState } from "@/features/profile/form-state";
+import { updateAboutAction } from "@/features/profile/profile.actions";
 
 type AboutFormProps = {
   profile: {
@@ -27,9 +25,7 @@ export function AboutForm({ profile }: AboutFormProps) {
   const dirty = useRef(false);
 
   useEffect(() => {
-    if (state?.status === "success") {
-      dirty.current = false;
-    }
+    if (state?.status === "success") dirty.current = false;
   }, [state?.status]);
 
   useEffect(() => {
@@ -67,37 +63,18 @@ export function AboutForm({ profile }: AboutFormProps) {
         ))}
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <div className="admin-field">
-          <label htmlFor="aboutIntroMarkdown">Long biography (Markdown)</label>
-          <textarea
-            id="aboutIntroMarkdown"
-            name="aboutIntroMarkdown"
-            value={markdown}
-            onChange={(event) => setMarkdown(event.target.value)}
-            rows={20}
-            required
-          />
-          {errors.aboutIntroMarkdown?.map((error) => (
-            <p key={error} className="admin-field-error">
-              {error}
-            </p>
-          ))}
-        </div>
-
-        <section
-          aria-labelledby="about-preview-title"
-          className="min-w-0 border border-zinc-800 bg-zinc-950 p-5"
-        >
-          <h2
-            id="about-preview-title"
-            className="mb-5 font-mono text-xs tracking-[0.18em] text-emerald-300"
-          >
-            PREVIEW
-          </h2>
-          <SafeMarkdown>{markdown || "_Preview appears here._"}</SafeMarkdown>
-        </section>
-      </div>
+      <MarkdownEditor
+        name="aboutIntroMarkdown"
+        label="Long biography (Markdown)"
+        value={markdown}
+        savedValue={profile.aboutIntroMarkdown}
+        onChange={setMarkdown}
+        rows={20}
+        required
+        disabled={pending}
+        saveLabel="Save live biography"
+        error={errors.aboutIntroMarkdown}
+      />
 
       <div className="admin-field max-w-3xl">
         <label htmlFor="hobbies">Hobbies</label>
@@ -125,14 +102,6 @@ export function AboutForm({ profile }: AboutFormProps) {
       >
         {state?.message}
       </div>
-
-      <button
-        type="submit"
-        disabled={pending}
-        className="min-h-11 w-fit rounded-md bg-emerald-300 px-5 py-3 text-sm font-semibold text-zinc-950 disabled:cursor-wait disabled:opacity-60"
-      >
-        {pending ? "Savingâ€¦" : "Save live biography"}
-      </button>
     </form>
   );
 }

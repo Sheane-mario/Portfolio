@@ -523,6 +523,9 @@ Fields:
 - Raw HTML is disabled.
 - LaTeX is not required for blog v1.
 - Unsafe links are rejected or omitted.
+- The reusable `MarkdownEditor` supplies live preview plus Save and Cancel
+  controls. Save submits the enclosing protected form; Cancel restores the
+  last persisted Markdown source without changing other fields.
 
 ### 15.3 Publication
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ExternalLink, MapPin } from "lucide-react";
 import { connection } from "next/server";
 
-import { SafeMarkdown } from "@/components/content/safe-markdown";
+import { MarkdownRenderer } from "@/components/content/markdown-renderer";
 import { SectionContainer } from "@/components/sections/section-container";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -77,7 +77,7 @@ export default async function AboutPage() {
           title="The longer version"
         >
           {profile?.aboutIntroMarkdown ? (
-            <SafeMarkdown>{profile.aboutIntroMarkdown}</SafeMarkdown>
+            <MarkdownRenderer content={profile.aboutIntroMarkdown} />
           ) : (
             <EmptyState
               title="Biography coming soon"
@@ -119,9 +119,10 @@ export default async function AboutPage() {
                       </p>
                     ) : null}
                     {item.descriptionMarkdown ? (
-                      <SafeMarkdown className="mt-5">
-                        {item.descriptionMarkdown}
-                      </SafeMarkdown>
+                      <MarkdownRenderer
+                        content={item.descriptionMarkdown}
+                        className="mt-5"
+                      />
                     ) : null}
                     {item.institutionUrl ? (
                       <a

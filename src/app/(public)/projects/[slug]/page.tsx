@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
-import { SafeMarkdown } from "@/components/content/safe-markdown";
+import { MarkdownRenderer } from "@/components/content/markdown-renderer";
 import { SectionContainer } from "@/components/sections/section-container";
 import { Badge } from "@/components/ui/badge";
 import { ProjectCover } from "@/features/projects/project-cover";
@@ -110,9 +110,11 @@ export default async function ProjectDetailPage({
           title="Project details"
         >
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
-            <SafeMarkdown>
-              {project.descriptionMarkdown ?? "Project details coming soon."}
-            </SafeMarkdown>
+            <MarkdownRenderer
+              content={
+                project.descriptionMarkdown ?? "Project details coming soon."
+              }
+            />
             {project.technologies.length ? (
               <aside>
                 <h2 className="font-mono text-xs tracking-[0.18em] text-accent-strong uppercase">

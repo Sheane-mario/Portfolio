@@ -1,8 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { MarkdownContent } from "@/components/content/markdown-content";
-import { SafeMarkdown } from "@/components/content/safe-markdown";
+import { MarkdownRenderer } from "@/components/content/markdown-renderer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { SectionContainer } from "@/components/sections/section-container";
 import { Badge } from "@/components/ui/badge";
@@ -47,9 +46,7 @@ describe("public design system components", () => {
   it("provides reusable Markdown and empty-state wrappers", () => {
     const html = renderToStaticMarkup(
       <>
-        <MarkdownContent>
-          <h2>Rendered writing</h2>
-        </MarkdownContent>
+        <MarkdownRenderer content="## Rendered writing" />
         <EmptyState
           title="Nothing published yet"
           description="New work will appear here."
@@ -57,16 +54,18 @@ describe("public design system components", () => {
       </>,
     );
 
-    expect(html).toContain('class="markdown-content"');
+    expect(html).toContain('class="markdown-content prose');
     expect(html).toContain("Nothing published yet");
     expect(html).toContain("border-dashed");
   });
 
   it("renders safe Markdown without raw HTML or unsafe links", () => {
     const html = renderToStaticMarkup(
-      <SafeMarkdown>
-        {"## About\n\n<script>alert('x')</script>\n\n[unsafe](javascript:alert(1))"}
-      </SafeMarkdown>,
+      <MarkdownRenderer
+        content={
+          "## About\n\n<script>alert('x')</script>\n\n[unsafe](javascript:alert(1))"
+        }
+      />,
     );
 
     expect(html).toContain("<h2>About</h2>");

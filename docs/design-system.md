@@ -299,6 +299,18 @@ Badges always contain readable text. Avoid a wall of pills; show only useful tax
 
 ## 11. Markdown content system
 
+Implementation contract:
+
+- `MarkdownRenderer` is the shared public and preview renderer.
+- It uses `react-markdown`, GitHub-flavored Markdown, and Tailwind Typography.
+- Raw HTML and Markdown images are disabled.
+- Links allow only relative URLs, HTTP(S), and email; external HTTP(S) links
+  open in a new tab with safe relationship attributes.
+- Authored level-one headings render as level two to preserve page hierarchy.
+- Tables use a keyboard-focusable horizontal overflow region.
+- LaTeX is not enabled yet. The centralized renderer is the extension point
+  for adding `remark-math` and a constrained KaTeX pipeline later.
+
 ### 11.1 Prose styling
 
 The Markdown renderer uses a shared `.prose`-equivalent design:
@@ -396,6 +408,11 @@ Mobile:
 - Tab selection is keyboard accessible and state is announced.
 
 The source remains plain text; syntax assistance must not make ordinary typing inaccessible.
+
+Admin Markdown fields use the shared `MarkdownEditor`, which provides a
+textarea, live `MarkdownRenderer` preview, a Save control that submits the
+enclosing Server Action form, and a Cancel control that restores the last
+persisted Markdown value.
 
 ## 15. Dialogs, confirmations, and feedback
 
@@ -505,4 +522,3 @@ May include a restrained monospace eyebrow such as `01 / PROJECTS` or a small ch
 - Admin forms clearly distinguish Save, Publish, Unpublish, Disconnect, and Delete.
 - Reduced-motion mode removes nonessential transitions.
 - Missing images and empty collections have designed states.
-
