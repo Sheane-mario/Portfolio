@@ -1,12 +1,15 @@
 import type { Components } from "react-markdown";
 import ReactMarkdown from "react-markdown";
+import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 
 import { cn } from "@/lib/utils";
 
 export type MarkdownRendererProps = {
   content: string;
   className?: string;
+  enableMath?: boolean;
 };
 
 function safeLink(href: string | undefined) {
@@ -56,6 +59,7 @@ const markdownComponents: Components = {
 export function MarkdownRenderer({
   content,
   className,
+  enableMath = false,
 }: MarkdownRendererProps) {
   return (
     <div
@@ -63,10 +67,11 @@ export function MarkdownRenderer({
         "markdown-content prose prose-invert max-w-3xl prose-headings:font-serif prose-headings:text-chalk prose-a:text-accent-strong prose-code:font-mono prose-pre:bg-[#080b09] prose-th:text-chalk",
         className,
       )}
-      data-markdown-latex-ready="true"
+      data-markdown-math={enableMath ? "enabled" : "disabled"}
     >
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={enableMath ? [remarkGfm, remarkMath] : [remarkGfm]}
+        rehypePlugins={enableMath ? [[rehypeKatex, { throwOnError: false }]] : []}
         components={markdownComponents}
       >
         {content}

@@ -312,8 +312,10 @@ Implementation contract:
   open in a new tab with safe relationship attributes.
 - Authored level-one headings render as level two to preserve page hierarchy.
 - Tables use a keyboard-focusable horizontal overflow region.
-- LaTeX is not enabled yet. The centralized renderer is the extension point
-  for adding `remark-math` and a constrained KaTeX pipeline later.
+- Math-enabled content opts into `remark-math` and `rehype-katex` through the
+  shared renderer. Standard Markdown leaves math parsing disabled.
+- Raw HTML remains disabled, KaTeX unsafe commands remain unavailable, and
+  authored Markdown images remain suppressed in both modes.
 
 ### 11.1 Prose styling
 

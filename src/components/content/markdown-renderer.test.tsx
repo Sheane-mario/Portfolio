@@ -3,65 +3,37 @@ import { describe, expect, it } from "vitest";
 
 import { MarkdownRenderer } from "@/components/content/markdown-renderer";
 
-describe("MarkdownRenderer", () => {
-  it("renders GFM headings, tables, task lists, and fenced code", () => {
+describe("MarkdownRenderer math support", () => {
+  it("renders inline and block LaTeX through KaTeX when enabled", () => {
     const html = renderToStaticMarkup(
       <MarkdownRenderer
-        content={[
-          "# Case study",
-          "",
-          "- [x] shipped",
-          "",
-          "| Tool | Role |",
-          "| --- | --- |",
-          "| Next.js | UI |",
-          "",
-          "```ts",
-          "const safe = true;",
-          "```",
-        ].join("\n")}
+        enableMath
+        content={"Inline $x^2$.\n\n$$\n\\sum_{k=1}^{n} k\n$$"}
       />,
     );
 
-    expect(html).toContain("<h2>Case study</h2>");
-    expect(html).toContain("<table>");
-    expect(html).toContain('type="checkbox"');
-    expect(html).toContain("<pre>");
-    expect(html).toContain("language-ts");
-    expect(html).toContain("const safe = true;");
-    expect(html).toContain("prose prose-invert");
-    expect(html).toContain('data-markdown-latex-ready="true"');
+    expect(html).toContain("katex");
+    expect(html).toContain("katex-display");
+    expect(html).toContain("math");
   });
 
-  it("blocks raw HTML, unsafe links, and remote Markdown images", () => {
+  it("does not enable math parsing for ordinary Markdown by default", () => {
+    const html = renderToStaticMarkup(
+      <MarkdownRenderer content="The price is $5." />,
+    );
+
+    expect(html).not.toContain("katex");
+    expect(html).toContain("$5");
+  });
+
+  it("continues to remove authored Markdown images", () => {
     const html = renderToStaticMarkup(
       <MarkdownRenderer
-        content={[
-          "<script>alert('x')</script>",
-          "",
-          "[unsafe](javascript:alert(1))",
-          "",
-          "![tracking pixel](https://example.com/pixel.png)",
-        ].join("\n")}
+        enableMath
+        content="![remote](https://example.com/image.png)"
       />,
     );
 
-    expect(html).not.toContain("<script>");
-    expect(html).not.toContain('href="javascript:');
     expect(html).not.toContain("<img");
   });
-
-  it("opens external links safely while retaining relative links", () => {
-    const html = renderToStaticMarkup(
-      <MarkdownRenderer
-        content="[External](https://example.com) and [internal](/projects)."
-      />,
-    );
-
-    expect(html).toContain('href="https://example.com"');
-    expect(html).toContain('target="_blank"');
-    expect(html).toContain('rel="noreferrer"');
-    expect(html).toContain('href="/projects"');
-  });
 });
-

@@ -21,6 +21,7 @@ export type MarkdownEditorProps = {
   emptyPreview?: string;
   className?: string;
   showActions?: boolean;
+  enableMath?: boolean;
 };
 
 export function MarkdownEditor({
@@ -39,6 +40,7 @@ export function MarkdownEditor({
   emptyPreview = "_Preview appears here._",
   className,
   showActions = true,
+  enableMath = false,
 }: MarkdownEditorProps) {
   const generatedId = useId();
   const inputId = `${generatedId}-${name}`;
@@ -85,7 +87,10 @@ export function MarkdownEditor({
           >
             PREVIEW
           </h2>
-          <MarkdownRenderer content={value || emptyPreview} />
+          <MarkdownRenderer
+            content={value || emptyPreview}
+            enableMath={enableMath}
+          />
         </section>
       </div>
 

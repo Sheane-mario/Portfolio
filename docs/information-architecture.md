@@ -314,7 +314,7 @@ Empty states must not reveal drafts or inactive record counts.
 | `/admin/reading/[id]` | Edit reading entry |
 | `/admin/math-journal` | Journal list |
 | `/admin/math-journal/new` | Create journal entry |
-| `/admin/math-journal/[id]` | Edit journal entry |
+| `/admin/math-journal/[id]/edit` | Edit journal entry |
 | `/admin/math-journal/[id]/preview` | Owner-only public-layout preview |
 | `/admin/certifications` | Certification list |
 | `/admin/certifications/new` | Create certification |
@@ -439,4 +439,3 @@ Canonical URLs use the configured production origin and the stable public route.
 - Admin navigation gives every managed content type a clear home.
 - Mobile navigation and editor layouts retain feature parity.
 - Empty states provide orientation without exposing private state.
-

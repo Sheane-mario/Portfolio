@@ -251,6 +251,24 @@ async function main() {
     where: { slug: "sum-of-first-n-odd-numbers" },
     update: {
       title: "Why the first n odd numbers sum to n²",
+      excerpt: "A geometric and algebraic look at a familiar identity.",
+      sourceName: "A familiar arithmetic identity",
+      problemMarkdown:
+        "Show that $1 + 3 + 5 + \\cdots + (2n - 1) = n^2$.\n\nEquivalently,\n\n$$\n\\sum_{k=1}^{n}(2k-1)=n^2.\n$$",
+      approachMarkdown:
+        "Build successive square layers, then verify the pattern algebraically.",
+      solutionMarkdown:
+        "Using the arithmetic-series formula,\n\n$$\n\\frac{n(1 + 2n - 1)}{2}=n^2.\n$$",
+      solutionStatus: MathSolutionStatus.SOLVED_INDEPENDENTLY,
+      answerAvailability: AnswerAvailability.AVAILABLE,
+      referenceAnswerMarkdown:
+        "The standard algebraic answer agrees with the geometric square-layer interpretation.",
+      aiAssistanceUsed: false,
+      alternativePerspectiveMarkdown:
+        "The geometric proof makes the identity feel inevitable: each new odd number is the next L-shaped border around a square.",
+      conclusionMarkdown:
+        "The algebra verifies the identity efficiently, while the picture explains why odd increments naturally produce squares.",
+      topics: ["Algebra", "Proof"],
       status: PublishStatus.PUBLISHED,
       publishedAt: new Date("2026-01-20T00:00:00.000Z"),
     },
@@ -258,14 +276,21 @@ async function main() {
       title: "Why the first n odd numbers sum to n²",
       slug: "sum-of-first-n-odd-numbers",
       excerpt: "A geometric and algebraic look at a familiar identity.",
+      sourceName: "A familiar arithmetic identity",
       problemMarkdown:
-        "Show that $1 + 3 + 5 + \\cdots + (2n - 1) = n^2$.",
+        "Show that $1 + 3 + 5 + \\cdots + (2n - 1) = n^2$.\n\nEquivalently,\n\n$$\n\\sum_{k=1}^{n}(2k-1)=n^2.\n$$",
       approachMarkdown:
         "Build successive square layers, then verify the pattern algebraically.",
       solutionMarkdown:
-        "Using the arithmetic-series formula gives $n(1 + 2n - 1)/2 = n^2$.",
+        "Using the arithmetic-series formula,\n\n$$\n\\frac{n(1 + 2n - 1)}{2}=n^2.\n$$",
       solutionStatus: MathSolutionStatus.SOLVED_INDEPENDENTLY,
       answerAvailability: AnswerAvailability.AVAILABLE,
+      referenceAnswerMarkdown:
+        "The standard algebraic answer agrees with the geometric square-layer interpretation.",
+      alternativePerspectiveMarkdown:
+        "The geometric proof makes the identity feel inevitable: each new odd number is the next L-shaped border around a square.",
+      conclusionMarkdown:
+        "The algebra verifies the identity efficiently, while the picture explains why odd increments naturally produce squares.",
       topics: ["Algebra", "Proof"],
       status: PublishStatus.PUBLISHED,
       publishedAt: new Date("2026-01-20T00:00:00.000Z"),

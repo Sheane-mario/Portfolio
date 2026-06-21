@@ -228,6 +228,22 @@ button {
   margin-block: 2.5rem;
 }
 
+.markdown-content .katex {
+  color: var(--chalk);
+}
+
+.markdown-content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35rem;
+}
+
+.markdown-content .katex-display > .katex {
+  min-width: max-content;
+  text-align: left;
+}
+
 .admin-field {
   display: grid;
   gap: 0.45rem;

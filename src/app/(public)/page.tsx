@@ -18,6 +18,9 @@ import {
 } from "@/components/ui/card";
 import { getProfile } from "@/features/profile/profile.repository";
 import { getFeaturedProjects } from "@/features/projects/project.repository";
+import { JournalCard } from "@/features/math-journal/journal-card";
+import { JournalDisclaimer } from "@/features/math-journal/journal-disclaimer";
+import { getRecentJournalEntries } from "@/features/math-journal/journal.repository";
 
 export const metadata: Metadata = {
   title: "Technical Portfolio",
@@ -87,9 +90,10 @@ const collections = [
 
 export default async function Home() {
   await connection();
-  const [profile, featuredProjects] = await Promise.all([
+  const [profile, featuredProjects, recentJournalEntries] = await Promise.all([
     getProfile(),
     getFeaturedProjects(),
+    getRecentJournalEntries(),
   ]);
 
   return (
@@ -123,6 +127,30 @@ export default async function Home() {
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {featuredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </SectionContainer>
+      ) : null}
+
+      {recentJournalEntries.length ? (
+        <SectionContainer
+          container="wide"
+          eyebrow="MATH JOURNAL / RECENT"
+          title="Recent recreational problem solving"
+          description="Published notes on mathematical problems, approaches, and reflections."
+          action={
+            <Link
+              href="/math-journal"
+              className="text-sm font-semibold text-accent-strong underline underline-offset-4"
+            >
+              View the journal
+            </Link>
+          }
+        >
+          <JournalDisclaimer compact />
+          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {recentJournalEntries.map((entry) => (
+              <JournalCard key={entry.id} entry={entry} />
             ))}
           </div>
         </SectionContainer>
