@@ -263,6 +263,10 @@ Public card anatomy:
 
 Cards must not hide all meaning behind hover. If the whole card is clickable, nested links must remain valid and keyboard behavior unambiguous.
 
+Platform/contact cards use a provider-appropriate Lucide symbol where an
+official brand icon is unavailable, together with visible platform text,
+accessible label, optional username, and an explicit external destination.
+
 ### 10.4 Badges
 
 Use for categories and concise status:

@@ -386,6 +386,17 @@ External profiles use connect/disconnect, not draft/publish.
 - Separate permanent action.
 - Confirmation explains that stored URL, handle, order, and settings will be erased.
 
+### 11.6 Competitive-programming accounts
+
+- `/admin/cp-accounts` manages Codeforces, AtCoder, RepoVive, and LeetCode
+  profiles separately from general social/contact links.
+- Create and edit support platform, accessible label, username/handle, HTTPS
+  profile URL, active state, featured state, and display order.
+- Deactivation removes the account from `/competitive-programming` while
+  retaining its configuration.
+- Accessible Move up/down actions persist deterministic order; delete remains a
+  separate confirmed permanent action.
+
 ## 12. Current-reading workflows
 
 Current reading also uses connect/disconnect.

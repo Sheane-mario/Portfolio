@@ -5,6 +5,7 @@ const footerLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Writing" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function Footer() {

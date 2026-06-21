@@ -397,6 +397,27 @@ Rules:
 - `CUSTOM` requires a label and defaults to the `OTHER` group.
 - Public queries always require `isActive = true`.
 
+### 8.2 `CompetitiveProgrammingProfile`
+
+Competitive-programming accounts use a dedicated collection so their platform
+set and public page can evolve independently from general contact links.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | Codeforces, AtCoder, RepoVive, or LeetCode |
+| `label` | string | Yes | Public accessible label |
+| `handle` | nullable string | No | Username or profile handle |
+| `url` | string | Yes | HTTPS profile URL |
+| `isActive` | boolean | Yes | Public connect/disconnect state |
+| `isFeatured` | boolean | Yes | Reserved for curated surfaces |
+| `displayOrder` | integer | Yes | Manual public order |
+| audit/version fields | â€” | Yes | |
+
+Public query: `isActive = true`, ordered by `displayOrder`, then label and ID.
+
+Admin ordering uses explicit Move up/down actions. Reordering checks the loaded
+version and resequences the affected collection transactionally.
+
 ## 9. Current reading
 
 ### 9.1 `CurrentReading`

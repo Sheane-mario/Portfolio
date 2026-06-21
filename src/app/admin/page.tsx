@@ -39,6 +39,24 @@ export default function AdminPage() {
             Draft, publish, archive, categorize, feature, and edit case studies.
           </p>
         </Link>
+        <Link
+          href="/admin/social-links"
+          className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
+        >
+          <h2 className="text-xl font-semibold">Social links</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400">
+            Connect, deactivate, reorder, and remove contact destinations.
+          </p>
+        </Link>
+        <Link
+          href="/admin/cp-accounts"
+          className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
+        >
+          <h2 className="text-xl font-semibold">CP accounts</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400">
+            Manage competitive-programming profile links and their order.
+          </p>
+        </Link>
       </div>
     </section>
   );

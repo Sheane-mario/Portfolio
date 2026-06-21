@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 const navigation = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
+  { href: "/competitive-programming", label: "CP" },
+  { href: "/contact", label: "Contact" },
   { href: "/reading", label: "Reading" },
   { href: "/math-journal", label: "Math Journal" },
   { href: "/certifications", label: "Certifications" },
