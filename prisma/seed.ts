@@ -26,6 +26,7 @@ const ids = {
   profile: "00000000-0000-4000-8000-000000000001",
   currentBook: "00000000-0000-4000-8000-000000000002",
   certification: "00000000-0000-4000-8000-000000000003",
+  education: "00000000-0000-4000-8000-000000000004",
 } as const;
 
 const categoryData = [
@@ -52,8 +53,16 @@ async function main() {
       professionalHeadline: "Data Science and AI/ML Enthusiast",
       shortBio:
         "A concise placeholder profile ready to be replaced through the CMS.",
+      passionRole: "Research-minded software and data practitioner",
+      mainInterests: [
+        "Data Science",
+        "AI/ML",
+        "Computer Science",
+        "Research",
+      ],
+      hobbies: ["Recreational mathematics", "Technical reading"],
       aboutIntroMarkdown:
-        "This portfolio documents projects, research interests, technical writing, and ongoing learning.",
+        "## A curious technical practice\n\nThis portfolio documents projects, research interests, technical writing, and ongoing learning.",
     },
     create: {
       id: ids.profile,
@@ -62,14 +71,41 @@ async function main() {
       professionalHeadline: "Data Science and AI/ML Enthusiast",
       shortBio:
         "A concise placeholder profile ready to be replaced through the CMS.",
+      passionRole: "Research-minded software and data practitioner",
+      mainInterests: [
+        "Data Science",
+        "AI/ML",
+        "Computer Science",
+        "Research",
+      ],
+      hobbies: ["Recreational mathematics", "Technical reading"],
       aboutIntroMarkdown:
-        "This portfolio documents projects, research interests, technical writing, and ongoing learning.",
+        "## A curious technical practice\n\nThis portfolio documents projects, research interests, technical writing, and ongoing learning.",
       projectsIntro: "Selected technical projects and case studies.",
       readingIntro: "Books and learning resources currently in progress.",
       mathJournalIntro:
         "Recreational mathematical problem solving for curiosity and enjoyment.",
       certificationsIntro: "Selected certifications and learning milestones.",
       blogIntro: "Long-form notes on software, data, AI, and research.",
+    },
+  });
+
+  await prisma.education.upsert({
+    where: { id: ids.education },
+    update: {
+      institution: "Example University",
+      qualification: "Degree or programme",
+      fieldOfStudy: "Computer Science",
+      isActive: false,
+    },
+    create: {
+      id: ids.education,
+      institution: "Example University",
+      qualification: "Degree or programme",
+      fieldOfStudy: "Computer Science",
+      descriptionMarkdown:
+        "A private placeholder ready to be replaced through the About editor.",
+      isActive: false,
     },
   });
 

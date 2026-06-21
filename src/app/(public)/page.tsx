@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, BookOpen, BrainCircuit, Sigma } from "lucide-react";
 import Link from "next/link";
+import { connection } from "next/server";
 
 import { HeroSection } from "@/components/sections/hero-section";
 import { SectionContainer } from "@/components/sections/section-container";
@@ -14,12 +15,15 @@ import {
   CardLink,
   CardTitle,
 } from "@/components/ui/card";
+import { getProfile } from "@/features/profile/profile.repository";
 
 export const metadata: Metadata = {
   title: "Technical Portfolio",
   description:
     "A professional portfolio spanning data science, AI/ML, software engineering, research, and mathematical problem solving.",
 };
+
+export const dynamic = "force-dynamic";
 
 const focusAreas = [
   {
@@ -79,10 +83,22 @@ const collections = [
   },
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+  const profile = await getProfile();
+
   return (
     <>
-      <HeroSection />
+      <HeroSection
+        fullName={profile?.fullName ?? "Portfolio Owner"}
+        headline={profile?.professionalHeadline ?? "Technical portfolio"}
+        shortBio={
+          profile?.shortBio ??
+          "Profile content is being prepared. Explore the work and return soon."
+        }
+        interests={profile?.mainInterests ?? []}
+        profileImageUrl={profile?.profileImageUrl}
+      />
 
       <SectionContainer
         id="focus"

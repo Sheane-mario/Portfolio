@@ -223,6 +223,11 @@ Because v1 has one owner, conflicts are uncommon but still possible across tabs/
 
 ### 8.2 Upload initial profile image
 
+Until the binary upload workflow is implemented, `/admin/profile` accepts an
+optional HTTPS profile-image URL. This temporary field is validated on the
+server, changes the public homepage immediately, and does not replace the
+`MediaAsset` design below.
+
 1. Owner selects JPEG, PNG, or WebP.
 2. Client shows filename, size, local preview, and alt-text field.
 3. Server:

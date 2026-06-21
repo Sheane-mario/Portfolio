@@ -124,18 +124,42 @@ model Profile {
   professionalHeadline String      @db.VarChar(160)
   shortBio             String      @db.Text
   location             String?     @db.VarChar(160)
+  passionRole          String?     @db.VarChar(160)
   availabilityText     String?     @db.VarChar(500)
   aboutIntroMarkdown   String      @db.Text
+  mainInterests        String[]    @default([])
+  hobbies              String[]    @default([])
   projectsIntro        String?     @db.Text
   readingIntro         String?     @db.Text
   mathJournalIntro     String?     @db.Text
   certificationsIntro  String?     @db.Text
   blogIntro            String?     @db.Text
+  profileImageUrl      String?     @db.VarChar(2048)
   profileImageId       String?     @unique @db.Uuid
   version              Int         @default(1)
   createdAt            DateTime    @default(now()) @db.Timestamptz(3)
   updatedAt            DateTime    @updatedAt @db.Timestamptz(3)
   profileImage         MediaAsset? @relation("ProfileImage", fields: [profileImageId], references: [id], onDelete: Restrict)
+}
+
+model Education {
+  id                  String    @id @default(uuid()) @db.Uuid
+  institution         String    @db.VarChar(160)
+  qualification       String    @db.VarChar(160)
+  fieldOfStudy        String?   @db.VarChar(160)
+  location            String?   @db.VarChar(160)
+  startDate           DateTime? @db.Date
+  endDate             DateTime? @db.Date
+  isCurrent           Boolean   @default(false)
+  descriptionMarkdown String?   @db.Text
+  institutionUrl      String?   @db.VarChar(2048)
+  isActive            Boolean   @default(true)
+  displayOrder        Int       @default(0)
+  version             Int       @default(1)
+  createdAt           DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([isActive, displayOrder])
 }
 
 model SocialLink {

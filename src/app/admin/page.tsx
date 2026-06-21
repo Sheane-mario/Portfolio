@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function AdminPage() {
   return (
     <section aria-labelledby="admin-title">
@@ -6,9 +8,29 @@ export default function AdminPage() {
         Portfolio administration
       </h1>
       <p className="mt-5 max-w-2xl leading-7 text-zinc-400">
-        Authentication is active. Content-management features will be added in
-        their corresponding roadmap phases.
+        Authentication is active. Manage the public identity and About content
+        from the live-editing modules below.
       </p>
+      <div className="mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+        <Link
+          href="/admin/profile"
+          className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
+        >
+          <h2 className="text-xl font-semibold">Profile</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400">
+            Name, headline, short bio, location, image URL, and interests.
+          </p>
+        </Link>
+        <Link
+          href="/admin/about"
+          className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
+        >
+          <h2 className="text-xl font-semibold">About</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400">
+            Long biography, passion role, hobbies, and education.
+          </p>
+        </Link>
+      </div>
     </section>
   );
 }

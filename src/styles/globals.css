@@ -227,6 +227,44 @@ button {
   margin-block: 2.5rem;
 }
 
+.admin-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.admin-field label {
+  color: #f4f4f5;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.admin-field input,
+.admin-field textarea {
+  width: 100%;
+  border: 1px solid #3f3f46;
+  border-radius: 0.5rem;
+  background: #09090b;
+  padding: 0.75rem;
+  color: #fafafa;
+}
+
+.admin-field input:focus-visible,
+.admin-field textarea:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 2px;
+}
+
+.admin-field-description {
+  color: #a1a1aa;
+  font-size: 0.8125rem;
+  line-height: 1.35rem;
+}
+
+.admin-field-error {
+  color: #fca5a5;
+  font-size: 0.8125rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

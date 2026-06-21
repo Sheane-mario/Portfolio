@@ -26,12 +26,28 @@ export default async function AdminLayout({
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       <header className="border-b border-zinc-800 bg-black">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
-          <Link
-            href="/admin"
-            className="font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
-          >
-            Portfolio CMS
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/admin"
+              className="font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+            >
+              Portfolio CMS
+            </Link>
+            <nav aria-label="Admin">
+              <ul className="flex gap-4 text-sm text-zinc-400">
+                <li>
+                  <Link className="hover:text-white" href="/admin/profile">
+                    Profile
+                  </Link>
+                </li>
+                <li>
+                  <Link className="hover:text-white" href="/admin/about">
+                    About
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </div>
           <div className="flex items-center gap-4">
             <span className="hidden text-sm text-zinc-400 sm:inline">
               {session.user?.email}

@@ -247,13 +247,20 @@ Singleton record for site-wide identity and section introductions.
 | `mathJournalIntro` | nullable text | No | Additional text; fixed hobby disclaimer is separate product copy |
 | `certificationsIntro` | nullable text | No | Certifications introduction |
 | `blogIntro` | nullable text | No | Blog introduction |
+| `profileImageUrl` | nullable string | No | Temporary HTTPS-only bridge until the database upload workflow is implemented |
 | `profileImageId` | nullable UUID | No | Explicit relation to `MediaAsset` |
+| `passionRole` | nullable string | No | Concise About-page identity statement |
+| `mainInterests` | string array | Yes | Normalized homepage/About interest labels |
+| `hobbies` | string array | Yes | Normalized About-page hobby labels |
 | audit/version fields | — | Yes | Shared conventions |
 
 Constraints and behavior:
 
 - Exactly one logical record exists. The application may use a fixed ID or create-once transaction.
 - `profileImageId` must point to a valid image asset.
+- `profileImageUrl` is temporary compatibility behavior for the Profile/About
+  module. When `profileImageId` is populated, the controlled media asset will
+  supersede the remote URL.
 - Deleting the referenced media is blocked until the relation is cleared or replaced.
 - SiteProfile has no draft state in v1; saves change public singleton content immediately. Admin copy must label this behavior.
 
