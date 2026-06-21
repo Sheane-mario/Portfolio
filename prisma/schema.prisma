@@ -1,0 +1,339 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum SocialLinkProvider {
+  GITHUB
+  WHATSAPP
+  EMAIL
+  TELEGRAM
+  DISCORD
+  LINKEDIN
+  FACEBOOK
+  INSTAGRAM
+  X
+  GOOGLE_SCHOLAR
+  RESEARCH_GATE
+  UPWORK
+  CUSTOM
+}
+
+enum SocialLinkGroup {
+  PROFESSIONAL
+  RESEARCH
+  CONTACT
+  SOCIAL
+  FREELANCE
+  OTHER
+}
+
+enum CompetitiveProgrammingProvider {
+  CODEFORCES
+  ATCODER
+  REPOVIVE
+  LEETCODE
+}
+
+enum MathSolutionStatus {
+  UNSOLVED
+  IN_PROGRESS
+  SOLVED_INDEPENDENTLY
+  SOLVED_WITH_ASSISTANCE
+  REVIEWED_EXISTING_SOLUTION
+}
+
+enum AnswerAvailability {
+  UNKNOWN
+  NOT_AVAILABLE
+  AVAILABLE
+}
+
+enum MediaKind {
+  IMAGE
+}
+
+enum ImageFormat {
+  JPEG
+  PNG
+  WEBP
+}
+
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  name          String?   @db.VarChar(160)
+  email         String?   @unique @db.VarChar(320)
+  emailVerified DateTime? @db.Timestamptz(3)
+  image         String?   @db.VarChar(2048)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @db.Timestamptz(3)
+  accounts      Account[]
+  sessions      Session[]
+}
+
+model Account {
+  id                String  @id @default(uuid()) @db.Uuid
+  userId            String  @db.Uuid
+  type              String  @db.VarChar(64)
+  provider          String  @db.VarChar(120)
+  providerAccountId String  @db.VarChar(255)
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String? @db.VarChar(64)
+  scope             String? @db.Text
+  id_token          String? @db.Text
+  session_state     String? @db.VarChar(255)
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(uuid()) @db.Uuid
+  sessionToken String   @unique @db.VarChar(255)
+  userId       String   @db.Uuid
+  expires      DateTime @db.Timestamptz(3)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String   @db.VarChar(320)
+  token      String   @unique @db.VarChar(255)
+  expires    DateTime @db.Timestamptz(3)
+
+  @@unique([identifier, token])
+}
+
+model Profile {
+  id                   String      @id @default(uuid()) @db.Uuid
+  key                  String      @unique @default("default") @db.VarChar(64)
+  fullName             String      @db.VarChar(160)
+  professionalHeadline String      @db.VarChar(160)
+  shortBio             String      @db.Text
+  location             String?     @db.VarChar(160)
+  availabilityText     String?     @db.VarChar(500)
+  aboutIntroMarkdown   String      @db.Text
+  projectsIntro        String?     @db.Text
+  readingIntro         String?     @db.Text
+  mathJournalIntro     String?     @db.Text
+  certificationsIntro  String?     @db.Text
+  blogIntro            String?     @db.Text
+  profileImageId       String?     @unique @db.Uuid
+  version              Int         @default(1)
+  createdAt            DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime    @updatedAt @db.Timestamptz(3)
+  profileImage         MediaAsset? @relation("ProfileImage", fields: [profileImageId], references: [id], onDelete: Restrict)
+}
+
+model SocialLink {
+  id           String             @id @default(uuid()) @db.Uuid
+  provider     SocialLinkProvider
+  group        SocialLinkGroup
+  label        String             @db.VarChar(120)
+  handle       String?            @db.VarChar(120)
+  url          String             @db.VarChar(2048)
+  isActive     Boolean            @default(true)
+  isFeatured   Boolean            @default(false)
+  displayOrder Int                @default(0)
+  version      Int                @default(1)
+  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime           @updatedAt @db.Timestamptz(3)
+
+  @@unique([provider, url])
+  @@index([isActive, group, displayOrder])
+}
+
+model CompetitiveProgrammingProfile {
+  id           String                         @id @default(uuid()) @db.Uuid
+  provider     CompetitiveProgrammingProvider
+  label        String                         @db.VarChar(120)
+  handle       String?                        @db.VarChar(120)
+  url          String                         @db.VarChar(2048)
+  isActive     Boolean                        @default(true)
+  isFeatured   Boolean                        @default(false)
+  displayOrder Int                            @default(0)
+  version      Int                            @default(1)
+  createdAt    DateTime                       @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime                       @updatedAt @db.Timestamptz(3)
+
+  @@unique([provider, url])
+  @@index([isActive, displayOrder])
+}
+
+model Project {
+  id                  String            @id @default(uuid()) @db.Uuid
+  title               String            @db.VarChar(160)
+  slug                String            @unique @db.VarChar(120)
+  summary             String?           @db.VarChar(500)
+  descriptionMarkdown String?           @db.Text
+  repositoryUrl       String?           @db.VarChar(2048)
+  demoUrl             String?           @db.VarChar(2048)
+  technologies        String[]          @default([])
+  isFeatured          Boolean           @default(false)
+  displayOrder        Int               @default(0)
+  coverImageId        String?           @unique @db.Uuid
+  status              PublishStatus     @default(DRAFT)
+  publishedAt         DateTime?         @db.Timestamptz(3)
+  seoTitle            String?           @db.VarChar(70)
+  seoDescription      String?           @db.VarChar(200)
+  version             Int               @default(1)
+  createdAt           DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime          @updatedAt @db.Timestamptz(3)
+  coverImage          MediaAsset?       @relation("ProjectCover", fields: [coverImageId], references: [id], onDelete: Restrict)
+  categories          ProjectCategory[]
+
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([status, isFeatured, displayOrder])
+}
+
+model Category {
+  id           String            @id @default(uuid()) @db.Uuid
+  name         String            @db.VarChar(160)
+  nameKey      String            @unique @db.VarChar(160)
+  slug         String            @unique @db.VarChar(120)
+  description  String?           @db.Text
+  displayOrder Int               @default(0)
+  isActive     Boolean           @default(true)
+  version      Int               @default(1)
+  createdAt    DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime          @updatedAt @db.Timestamptz(3)
+  projects     ProjectCategory[]
+
+  @@index([isActive, displayOrder])
+}
+
+model ProjectCategory {
+  projectId    String   @db.Uuid
+  categoryId   String   @db.Uuid
+  displayOrder Int      @default(0)
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  category     Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@id([projectId, categoryId])
+  @@index([categoryId])
+}
+
+model CurrentBook {
+  id              String   @id @default(uuid()) @db.Uuid
+  title           String   @db.VarChar(160)
+  author          String   @db.VarChar(160)
+  currentSection  String?  @db.VarChar(500)
+  learningContext String?  @db.Text
+  referenceUrl    String?  @db.VarChar(2048)
+  isActive        Boolean  @default(true)
+  displayOrder    Int      @default(0)
+  version         Int      @default(1)
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([isActive, displayOrder])
+}
+
+model MathProblemEntry {
+  id                             String             @id @default(uuid()) @db.Uuid
+  title                          String             @db.VarChar(160)
+  slug                           String             @unique @db.VarChar(120)
+  excerpt                        String?            @db.VarChar(500)
+  sourceName                     String?            @db.VarChar(160)
+  sourceUrl                      String?            @db.VarChar(2048)
+  problemMarkdown                String?            @db.Text
+  approachMarkdown               String?            @db.Text
+  challengesMarkdown             String?            @db.Text
+  solutionMarkdown               String?            @db.Text
+  solutionStatus                 MathSolutionStatus @default(UNSOLVED)
+  answerAvailability             AnswerAvailability @default(UNKNOWN)
+  referenceAnswerMarkdown        String?            @db.Text
+  aiAssistanceUsed               Boolean            @default(false)
+  aiToolName                     String?            @db.VarChar(160)
+  aiRoleSummary                  String?            @db.Text
+  aiApproachMarkdown             String?            @db.Text
+  eleganceAssessmentMarkdown     String?            @db.Text
+  alternativePerspectiveMarkdown String?            @db.Text
+  comparativeAssessmentMarkdown  String?            @db.Text
+  conclusionMarkdown             String?            @db.Text
+  topics                         String[]           @default([])
+  status                         PublishStatus      @default(DRAFT)
+  publishedAt                    DateTime?          @db.Timestamptz(3)
+  seoTitle                       String?            @db.VarChar(70)
+  seoDescription                 String?            @db.VarChar(200)
+  version                        Int                @default(1)
+  createdAt                      DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt                      DateTime           @updatedAt @db.Timestamptz(3)
+
+  @@index([status, publishedAt(sort: Desc)])
+}
+
+model Certification {
+  id              String        @id @default(uuid()) @db.Uuid
+  title           String        @db.VarChar(160)
+  issuer          String        @db.VarChar(160)
+  issueDate       DateTime?     @db.Date
+  credentialId    String?       @db.VarChar(255)
+  verificationUrl String?       @db.VarChar(2048)
+  contextMarkdown String?       @db.Text
+  imageId         String?       @unique @db.Uuid
+  displayOrder    Int           @default(0)
+  status          PublishStatus @default(DRAFT)
+  publishedAt     DateTime?     @db.Timestamptz(3)
+  version         Int           @default(1)
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime      @updatedAt @db.Timestamptz(3)
+  image           MediaAsset?   @relation("CertificationImage", fields: [imageId], references: [id], onDelete: Restrict)
+
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([status, displayOrder])
+}
+
+model BlogPost {
+  id             String        @id @default(uuid()) @db.Uuid
+  title          String        @db.VarChar(160)
+  slug           String        @unique @db.VarChar(120)
+  excerpt        String?       @db.VarChar(500)
+  bodyMarkdown   String?       @db.Text
+  coverImageId   String?       @unique @db.Uuid
+  status         PublishStatus @default(DRAFT)
+  publishedAt    DateTime?     @db.Timestamptz(3)
+  seoTitle       String?       @db.VarChar(70)
+  seoDescription String?       @db.VarChar(200)
+  version        Int           @default(1)
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
+  coverImage     MediaAsset?   @relation("BlogCover", fields: [coverImageId], references: [id], onDelete: Restrict)
+
+  @@index([status, publishedAt(sort: Desc)])
+}
+
+model MediaAsset {
+  id                    String         @id @default(uuid()) @db.Uuid
+  kind                  MediaKind      @default(IMAGE)
+  format                ImageFormat
+  mimeType              String         @db.VarChar(100)
+  byteLength            Int
+  width                 Int
+  height                Int
+  checksumSha256        String         @db.Char(64)
+  originalFilename      String?        @db.VarChar(255)
+  altText               String         @db.VarChar(500)
+  binaryData            Bytes          @db.ByteA
+  createdAt             DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime       @updatedAt @db.Timestamptz(3)
+  profileImageFor       Profile?       @relation("ProfileImage")
+  projectCoverFor       Project?       @relation("ProjectCover")
+  certificationImageFor Certification? @relation("CertificationImage")
+  blogCoverFor          BlogPost?      @relation("BlogCover")
+
+  @@index([checksumSha256])
+}

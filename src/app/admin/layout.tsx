@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { signOutAdmin } from "@/app/admin/actions";
+import { requireAdmin } from "@/lib/auth/require-admin";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Admin — Portfolio CMS",
+    template: "%s — Portfolio CMS Admin",
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default async function AdminLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const session = await requireAdmin();
+
+  return (
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <header className="border-b border-zinc-800 bg-black">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
+          <Link
+            href="/admin"
+            className="font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+          >
+            Portfolio CMS
+          </Link>
+          <div className="flex items-center gap-4">
+            <span className="hidden text-sm text-zinc-400 sm:inline">
+              {session.user?.email}
+            </span>
+            <form action={signOutAdmin}>
+              <button
+                type="submit"
+                className="min-h-10 rounded-md border border-zinc-700 px-4 py-2 text-sm font-medium hover:bg-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+              >
+                Sign out
+              </button>
+            </form>
+          </div>
+        </div>
+      </header>
+      <main className="mx-auto max-w-7xl px-6 py-10">{children}</main>
+    </div>
+  );
+}

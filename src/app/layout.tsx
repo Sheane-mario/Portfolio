@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "Portfolio CMS",
-  description: "Personal portfolio and content management system.",
+  title: {
+    default: "Technical Portfolio",
+    template: "%s — Technical Portfolio",
+  },
+  description:
+    "Projects, writing, current study, and mathematical exploration across data science, AI/ML, and computer science.",
 };
 
 export default function RootLayout({
@@ -12,8 +16,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <body className="flex min-h-full flex-col overflow-x-hidden">
+        {children}
+      </body>
     </html>
   );
 }

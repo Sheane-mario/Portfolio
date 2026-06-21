@@ -197,7 +197,9 @@ Typical fields:
 Constraints:
 
 - Unique composite key on `provider` and `providerAccountId`.
-- For GitHub, `providerAccountId` is the stable identity compared with the configured owner GitHub account ID.
+- GitHub `providerAccountId` remains the stable provider identity stored by
+  Auth.js, while admin authorization is determined by the verified email
+  matching configured `ADMIN_EMAIL`.
 - OAuth access/refresh tokens are sensitive and must never be selected into public responses or logs.
 
 ### 5.3 `Session`
@@ -218,8 +220,10 @@ Not required for GitHub-only sign-in unless the selected adapter/schema requires
 
 The owner allowlist is deployment configuration, not a CMS-editable database table in v1:
 
-- `OWNER_GITHUB_ID`: required stable GitHub numeric ID represented as a string.
-- Optional defense-in-depth display checks may use configured login/email, but they do not replace ID matching.
+- `ADMIN_EMAIL`: required owner email, normalized to lowercase before exact
+  comparison.
+- GitHub OAuth must request email access and the sign-in callback must confirm
+  that GitHub reports the configured address as verified.
 
 No `role` column is necessary for a single-owner v1 unless required by the authorization implementation. If added, it must not be the only gate.
 
@@ -657,4 +661,3 @@ Limits may be tightened after realistic content testing. A spec update is requir
 - Ordinary list queries do not load media bytes.
 - Media replacement is atomic from the content record’s perspective.
 - Stale writes are detected rather than silently overwriting newer data.
-

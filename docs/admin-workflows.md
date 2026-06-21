@@ -23,8 +23,8 @@ This document defines how the single owner authenticates and manages portfolio c
 2. If no valid session exists, redirect to the Auth.js sign-in experience with a return target of `/admin`.
 3. Owner selects GitHub.
 4. GitHub authenticates and returns through the Auth.js callback.
-5. Server obtains the GitHub `providerAccountId`.
-6. Server compares it to configured `OWNER_GITHUB_ID`.
+5. Server obtains the GitHub account and its verified email addresses.
+6. Server compares the verified addresses to normalized `ADMIN_EMAIL`.
 7. If it matches, create/continue the session and redirect to the original protected destination.
 8. If it does not match:
    - Do not grant admin authorization.
@@ -37,7 +37,7 @@ This document defines how the single owner authenticates and manages portfolio c
 Every protected page, server action, route handler, preview, and owner-only media request must:
 
 1. Resolve the server-side session.
-2. Confirm the session maps to the allowlisted GitHub account.
+2. Confirm the session email exactly matches normalized `ADMIN_EMAIL`.
 3. Reject before querying or mutating private content if either check fails.
 
 Middleware may provide an early redirect for user experience, but it is not the sole authorization layer.
@@ -598,4 +598,3 @@ The success response must not be shown until the authoritative database transact
 - Invalid media never replaces valid existing media.
 - Every failed save preserves entered source content.
 - Public caches update after state and media changes.
-

@@ -38,7 +38,8 @@ The owner must be able to maintain all major public content through a protected 
 
 ### 4.3 Administrator
 
-- A single owner who signs in with one explicitly allowlisted GitHub identity.
+- A single owner who signs in with one GitHub identity whose verified email
+  matches the configured `ADMIN_EMAIL`.
 - No editor, contributor, reviewer, or visitor account roles are required in v1.
 
 ## 5. Goals
@@ -250,8 +251,10 @@ Priority labels:
 
 ### 10.2 Owner allowlist
 
-- The server must compare the authenticated GitHub account against an explicit configured owner identifier.
-- A stable GitHub numeric account ID is preferred; login and verified email may be retained for display or defense in depth but must not be the sole mutable identifier if avoidable.
+- The server must compare a verified email returned by GitHub against the
+  normalized `ADMIN_EMAIL` deployment setting.
+- Email matching is case-insensitive and exact. A GitHub account without the
+  configured verified email is not an authorized owner.
 - A valid GitHub user who is not allowlisted must be denied access and must not receive an admin session with mutation privileges.
 - Authorization must be enforced server-side for page access, data access, media mutations, previews, and every content mutation.
 
@@ -379,4 +382,3 @@ A release for a phase is acceptable only when:
 - Automated checks pass, and manual keyboard/responsive checks cover affected routes.
 - Error, empty, loading, and success states are present for new workflows.
 - Relevant specs are updated if implementation decisions changed.
-
