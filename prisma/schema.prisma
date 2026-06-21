@@ -12,6 +12,12 @@ enum PublishStatus {
   PUBLISHED
 }
 
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
 enum SocialLinkProvider {
   GITHUB
   WHATSAPP
@@ -208,8 +214,9 @@ model Project {
   technologies        String[]          @default([])
   isFeatured          Boolean           @default(false)
   displayOrder        Int               @default(0)
+  coverImageUrl       String?           @db.VarChar(2048)
   coverImageId        String?           @unique @db.Uuid
-  status              PublishStatus     @default(DRAFT)
+  status              ProjectStatus     @default(DRAFT)
   publishedAt         DateTime?         @db.Timestamptz(3)
   seoTitle            String?           @db.VarChar(70)
   seoDescription      String?           @db.VarChar(200)

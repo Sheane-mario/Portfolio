@@ -7,6 +7,7 @@ import {
   CompetitiveProgrammingProvider,
   MathSolutionStatus,
   PrismaClient,
+  ProjectStatus,
   PublishStatus,
   SocialLinkGroup,
   SocialLinkProvider,
@@ -181,7 +182,7 @@ async function main() {
         "## Overview\n\nA Next.js and PostgreSQL foundation for managing portfolio content.",
       technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
       isFeatured: true,
-      status: PublishStatus.PUBLISHED,
+      status: ProjectStatus.PUBLISHED,
       publishedAt: new Date("2026-01-15T00:00:00.000Z"),
     },
     create: {
@@ -193,7 +194,7 @@ async function main() {
         "## Overview\n\nA Next.js and PostgreSQL foundation for managing portfolio content.",
       technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
       isFeatured: true,
-      status: PublishStatus.PUBLISHED,
+      status: ProjectStatus.PUBLISHED,
       publishedAt: new Date("2026-01-15T00:00:00.000Z"),
     },
   });

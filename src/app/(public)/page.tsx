@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { HeroSection } from "@/components/sections/hero-section";
+import { ProjectCard } from "@/features/projects/project-card";
 import { SectionContainer } from "@/components/sections/section-container";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -16,6 +17,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getProfile } from "@/features/profile/profile.repository";
+import { getFeaturedProjects } from "@/features/projects/project.repository";
 
 export const metadata: Metadata = {
   title: "Technical Portfolio",
@@ -85,7 +87,10 @@ const collections = [
 
 export default async function Home() {
   await connection();
-  const profile = await getProfile();
+  const [profile, featuredProjects] = await Promise.all([
+    getProfile(),
+    getFeaturedProjects(),
+  ]);
 
   return (
     <>
@@ -100,9 +105,32 @@ export default async function Home() {
         profileImageUrl={profile?.profileImageUrl}
       />
 
+      {featuredProjects.length ? (
+        <SectionContainer
+          container="wide"
+          eyebrow="01 / FEATURED PROJECTS"
+          title="Selected work"
+          description="Published case studies chosen to represent the strongest current work."
+          action={
+            <Link
+              href="/projects"
+              className="text-sm font-semibold text-accent-strong underline underline-offset-4"
+            >
+              View all projects
+            </Link>
+          }
+        >
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </SectionContainer>
+      ) : null}
+
       <SectionContainer
         id="focus"
-        eyebrow="01 / AREAS OF FOCUS"
+        eyebrow={`${featuredProjects.length ? "02" : "01"} / AREAS OF FOCUS`}
         title="A broad technical curiosity, held to a precise standard."
         description="The portfolio is organized around connected disciplines rather than a single title: understanding systems, testing ideas, and communicating the result clearly."
         container="wide"
@@ -140,7 +168,7 @@ export default async function Home() {
 
       <div className="border-y border-border bg-surface-1/50">
         <SectionContainer
-          eyebrow="02 / EXPLORE"
+          eyebrow={`${featuredProjects.length ? "03" : "02"} / EXPLORE`}
           title="The work, the learning, and the questions between them."
           description="Each collection has a distinct editorial purpose while sharing one restrained visual language."
           container="wide"

@@ -11,7 +11,7 @@ export default function AdminPage() {
         Authentication is active. Manage the public identity and About content
         from the live-editing modules below.
       </p>
-      <div className="mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+      <div className="mt-8 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link
           href="/admin/profile"
           className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
@@ -28,6 +28,15 @@ export default function AdminPage() {
           <h2 className="text-xl font-semibold">About</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-400">
             Long biography, passion role, hobbies, and education.
+          </p>
+        </Link>
+        <Link
+          href="/admin/projects"
+          className="border border-zinc-800 bg-zinc-900 p-5 hover:border-emerald-400/50"
+        >
+          <h2 className="text-xl font-semibold">Projects</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400">
+            Draft, publish, archive, categorize, feature, and edit case studies.
           </p>
         </Link>
       </div>
