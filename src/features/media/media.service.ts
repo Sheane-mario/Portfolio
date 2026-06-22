@@ -147,8 +147,15 @@ export async function persistUploadedImage({
   const inspected = await inspectImage(buffer, file.type);
   const checksumSha256 = createHash("sha256").update(buffer).digest("hex");
 
+  let result: {
+    assetId: string;
+    url: string;
+    oldStorageKey: string | null | undefined;
+    detailPath: string | null;
+  };
+
   try {
-    const result = await db.$transaction(async (transaction) => {
+    result = await db.$transaction(async (transaction) => {
       const asset = await transaction.mediaAsset.create({
         data: {
           format: inspected.format,
@@ -264,7 +271,21 @@ export async function persistUploadedImage({
       };
     });
 
-    await deleteUploadThingFile(result.oldStorageKey);
+  } catch (cause) {
+    throw new UploadThingError({
+      code: "INTERNAL_SERVER_ERROR",
+      message:
+        cause instanceof Error &&
+        ["PROFILE_NOT_FOUND", "OWNER_NOT_FOUND"].includes(cause.message)
+          ? "Save this record before uploading an image."
+          : "The image could not be attached. Your existing image is unchanged.",
+      cause,
+    });
+  }
+
+  await deleteUploadThingFile(result.oldStorageKey);
+
+  try {
     revalidatePath("/");
     if (input.target === "PROFILE") {
       revalidatePath("/about");
@@ -283,17 +304,9 @@ export async function persistUploadedImage({
       revalidatePath("/admin/reading");
     }
     if (result.detailPath) revalidatePath(result.detailPath);
-    return { assetId: result.assetId, url: result.url };
-  } catch (cause) {
-    await deleteUploadThingFile(file.key);
-    throw new UploadThingError({
-      code: "INTERNAL_SERVER_ERROR",
-      message:
-        cause instanceof Error &&
-        ["PROFILE_NOT_FOUND", "OWNER_NOT_FOUND"].includes(cause.message)
-          ? "Save this record before uploading an image."
-          : "The image could not be attached. Your existing image is unchanged.",
-      cause,
-    });
+  } catch (error) {
+    console.error("Uploaded image cache invalidation failed.", error);
   }
+
+  return { assetId: result.assetId, url: result.url };
 }
