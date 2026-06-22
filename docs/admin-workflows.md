@@ -231,10 +231,9 @@ Because v1 has one owner, conflicts are uncommon but still possible across tabs/
 
 ### 8.2 Upload initial profile image
 
-Until the binary upload workflow is implemented, `/admin/profile` accepts an
-optional HTTPS profile-image URL. This temporary field is validated on the
-server, changes the public homepage immediately, and does not replace the
-`MediaAsset` design below.
+`/admin/profile` uploads images through the protected UploadThing endpoint.
+The completion callback verifies the hosted bytes, records metadata and a
+binary copy in `MediaAsset`, and writes the hosted URL to `Profile`.
 
 1. Owner selects JPEG, PNG, or WebP.
 2. Client shows filename, size, local preview, and alt-text field.
@@ -411,7 +410,7 @@ Fields:
 - Markdown book description,
 - Markdown learning/work context based on the book,
 - optional reference URL,
-- optional temporary HTTPS cover-image URL,
+- optional uploaded cover image,
 - display order,
 - active state.
 
@@ -503,18 +502,17 @@ Fields:
 - credential ID,
 - verification URL,
 - context Markdown,
-- temporary HTTPS certificate-image URL and alt text,
+- uploaded certificate image and alt text,
 - display order,
 - SEO is unnecessary without a detail route.
 
 ### 14.2 Image handling
 
 - Draft may be saved without an image.
-- During the URL-bridge phase, publishing requires a valid HTTPS image URL and
-  descriptive alt text.
+- Publishing requires an uploaded image URL and descriptive alt text.
 - Preview uses `object-fit: contain` and the public card treatment.
-- The database-backed `MediaAsset` relation remains the future replacement for
-  the temporary URL bridge.
+- The image is linked through `MediaAsset`; UploadThing supplies the hosted
+  public URL.
 
 ### 14.3 Publish/unpublish/delete
 
@@ -530,7 +528,7 @@ Fields:
 - slug,
 - excerpt,
 - Markdown body,
-- optional temporary HTTPS cover-image URL,
+- optional uploaded cover image,
 - SEO title and description.
 
 ### 15.2 Markdown preview

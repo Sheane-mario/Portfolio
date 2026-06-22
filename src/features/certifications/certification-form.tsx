@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { MarkdownEditor } from "@/components/content/markdown-editor";
+import { ImageUploader } from "@/features/media/image-uploader";
 import { saveCertificationAction } from "@/features/certifications/certification.actions";
 import { initialCertificationFormState } from "@/features/certifications/certification-form-state";
 
@@ -228,8 +229,8 @@ export function CertificationForm({
                 }
               />
               <p className="admin-field-description">
-                Temporary HTTPS URL support until controlled uploads are
-                implemented. Required before publication.
+                Optional manual HTTPS fallback. An image and alt text are
+                required before publication.
               </p>
               <FieldError errors={errors} name="certificateImageUrl" />
             </div>
@@ -265,6 +266,20 @@ export function CertificationForm({
             )}
           </div>
         </div>
+        <ImageUploader
+          target="CERTIFICATION"
+          recordId={certification.id}
+          currentUrl={certificateImageUrl}
+          previewAlt="Certificate preview"
+          altText={imageAltText}
+          onAltTextChange={setImageAltText}
+          aspectClassName="aspect-[4/3]"
+          objectFitClassName="object-contain"
+          onUploaded={(url, altText) => {
+            setCertificateImageUrl(url);
+            setImageAltText(altText);
+          }}
+        />
       </fieldset>
 
       <MarkdownEditor

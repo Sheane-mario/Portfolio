@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 
+import { ImageUploader } from "@/features/media/image-uploader";
 import {
   updateProfileAction,
 } from "@/features/profile/profile.actions";
@@ -9,11 +10,13 @@ import { initialFormState } from "@/features/profile/form-state";
 
 type ProfileFormProps = {
   profile: {
+    id?: string;
     fullName: string;
     professionalHeadline: string;
     shortBio: string;
     location: string | null;
     profileImageUrl: string | null;
+    profileImageAltText: string;
     mainInterests: string[];
     version: number;
   };
@@ -40,6 +43,9 @@ export function ProfileForm({ profile }: ProfileFormProps) {
   );
   const errors = state?.errors ?? {};
   const dirty = useRef(false);
+  const [profileImageUrl, setProfileImageUrl] = useState(
+    profile.profileImageUrl ?? "",
+  );
 
   useEffect(() => {
     if (state?.status === "success") {
@@ -120,22 +126,22 @@ export function ProfileForm({ profile }: ProfileFormProps) {
           <FieldError errors={errors} name="location" />
         </div>
 
-        <div className="admin-field">
-          <label htmlFor="profileImageUrl">Profile image URL</label>
-          <input
-            id="profileImageUrl"
-            name="profileImageUrl"
-            type="url"
-            inputMode="url"
-            defaultValue={profile.profileImageUrl ?? ""}
-            maxLength={2048}
-            placeholder="https://example.com/profile.jpg"
-          />
-          <p className="admin-field-description">
-            Temporary HTTPS URL support until database-backed uploads land.
-          </p>
-          <FieldError errors={errors} name="profileImageUrl" />
-        </div>
+      </div>
+
+      <input type="hidden" name="profileImageUrl" value={profileImageUrl} />
+      <div className="admin-field">
+        <span className="font-medium">Profile picture</span>
+        <ImageUploader
+          target="PROFILE"
+          recordId={profile.id}
+          currentUrl={profileImageUrl}
+          previewAlt="Profile picture preview"
+          altText={profile.profileImageAltText}
+          aspectClassName="aspect-square"
+          objectFitClassName="object-cover"
+          onUploaded={(url) => setProfileImageUrl(url)}
+        />
+        <FieldError errors={errors} name="profileImageUrl" />
       </div>
 
       <div className="admin-field">

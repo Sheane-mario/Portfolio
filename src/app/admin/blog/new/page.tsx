@@ -17,6 +17,7 @@ const newPost: BlogEditorValue = {
   excerpt: null,
   bodyMarkdown: null,
   coverImageUrl: null,
+  coverImageAltText: "",
   status: "DRAFT",
   publishedAt: null,
   seoTitle: null,

@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { MarkdownEditor } from "@/components/content/markdown-editor";
+import { ImageUploader } from "@/features/media/image-uploader";
 import { saveBlogPostAction } from "@/features/blog/blog.actions";
 import { initialBlogFormState } from "@/features/blog/blog-form-state";
 import { slugifyBlog } from "@/features/blog/blog.schemas";
@@ -15,6 +16,7 @@ export type BlogEditorValue = {
   excerpt: string | null;
   bodyMarkdown: string | null;
   coverImageUrl: string | null;
+  coverImageAltText: string;
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   publishedAt: Date | null;
   seoTitle: string | null;
@@ -217,8 +219,7 @@ export function BlogForm({ post }: { post: BlogEditorValue }) {
               onChange={(event) => setCoverImageUrl(event.target.value)}
             />
             <p className="admin-field-description">
-              Optional temporary HTTPS URL until controlled media uploads are
-              implemented.
+              Optional manual HTTPS fallback. Uploaded covers are preferred.
             </p>
             <FieldError errors={errors} name="coverImageUrl" />
           </div>
@@ -237,6 +238,14 @@ export function BlogForm({ post }: { post: BlogEditorValue }) {
             )}
           </div>
         </div>
+        <ImageUploader
+          target="BLOG"
+          recordId={post.id}
+          currentUrl={coverImageUrl}
+          previewAlt="Blog cover preview"
+          altText={post.coverImageAltText}
+          onUploaded={(url) => setCoverImageUrl(url)}
+        />
       </fieldset>
 
       <fieldset className="grid gap-6 border border-zinc-800 p-5">

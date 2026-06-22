@@ -272,11 +272,13 @@ model CurrentBook {
   learningContext     String?  @db.Text
   referenceUrl        String?  @db.VarChar(2048)
   coverImageUrl       String?  @db.VarChar(2048)
+  coverImageId        String?  @unique @db.Uuid
   isActive            Boolean  @default(true)
   displayOrder        Int      @default(0)
   version             Int      @default(1)
   createdAt           DateTime @default(now()) @db.Timestamptz(3)
   updatedAt           DateTime @updatedAt @db.Timestamptz(3)
+  coverImage          MediaAsset? @relation("CurrentBookCover", fields: [coverImageId], references: [id], onDelete: Restrict)
 
   @@index([isActive, displayOrder])
 }
@@ -369,6 +371,8 @@ model MediaAsset {
   checksumSha256        String         @db.Char(64)
   originalFilename      String?        @db.VarChar(255)
   altText               String         @db.VarChar(500)
+  hostedUrl             String?        @db.VarChar(2048)
+  storageKey            String?        @unique @db.VarChar(255)
   binaryData            Bytes          @db.ByteA
   createdAt             DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt             DateTime       @updatedAt @db.Timestamptz(3)
@@ -376,6 +380,7 @@ model MediaAsset {
   projectCoverFor       Project?       @relation("ProjectCover")
   certificationImageFor Certification? @relation("CertificationImage")
   blogCoverFor          BlogPost?      @relation("BlogCover")
+  currentBookCoverFor   CurrentBook?   @relation("CurrentBookCover")
 
   @@index([checksumSha256])
 }

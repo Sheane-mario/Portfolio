@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { MarkdownEditor } from "@/components/content/markdown-editor";
+import { ImageUploader } from "@/features/media/image-uploader";
 import { saveReadingAction } from "@/features/reading/reading.actions";
 import { initialReadingFormState } from "@/features/reading/reading-form-state";
 
@@ -16,6 +17,7 @@ export type ReadingEditorValue = {
   learningContext: string | null;
   referenceUrl: string | null;
   coverImageUrl: string | null;
+  coverImageAltText: string;
   isActive: boolean;
   displayOrder: number;
   version: number;
@@ -156,7 +158,7 @@ export function ReadingForm({ book }: { book: ReadingEditorValue }) {
             placeholder="https://…"
           />
           <p className="admin-field-description">
-            Temporary HTTPS-only field until controlled media upload is added.
+            Optional manual HTTPS fallback. Uploaded covers are attached below.
           </p>
           <FieldErrors errors={errors} name="coverImageUrl" />
         </div>
@@ -175,6 +177,16 @@ export function ReadingForm({ book }: { book: ReadingEditorValue }) {
           />
         </div>
       ) : null}
+
+      <ImageUploader
+        target="BOOK"
+        recordId={book.id}
+        currentUrl={coverImageUrl}
+        previewAlt="Book cover preview"
+        altText={book.coverImageAltText}
+        aspectClassName="aspect-[3/4]"
+        onUploaded={(url) => setCoverImageUrl(url)}
+      />
 
       <div className="grid gap-5 sm:grid-cols-[10rem_1fr] sm:items-end">
         <div className="admin-field">

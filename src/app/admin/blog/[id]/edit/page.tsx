@@ -38,6 +38,7 @@ export default async function EditBlogPostPage({
     excerpt: post.excerpt,
     bodyMarkdown: post.bodyMarkdown,
     coverImageUrl: post.coverImageUrl,
+    coverImageAltText: post.coverImage?.altText ?? "",
     status: post.status,
     publishedAt: post.publishedAt,
     seoTitle: post.seoTitle,

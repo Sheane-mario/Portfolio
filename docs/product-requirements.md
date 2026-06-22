@@ -149,7 +149,7 @@ Priority labels:
 | ID | Priority | Requirement |
 | --- | --- | --- |
 | IMG-001 | P0 | The owner must be able to upload, preview, replace, and remove the profile picture. |
-| IMG-002 | P0 | The image must be stored in PostgreSQL with metadata and served through a controlled media endpoint. |
+| IMG-002 | P0 | Verified image bytes and metadata must be stored in PostgreSQL, while UploadThing provides the public hosted URL recorded on the owning model. |
 | IMG-003 | P0 | The upload flow must require useful alternative text unless the product explicitly treats the image as decorative. |
 | IMG-004 | P0 | Replacing an image must not leave the profile in a broken intermediate state if the new upload fails. |
 
@@ -158,7 +158,7 @@ Priority labels:
 | ID | Priority | Requirement |
 | --- | --- | --- |
 | READ-001 | P0 | Visitors must be able to view the books or learning resources the owner is currently reading or following. |
-| READ-002 | P0 | Each entry must support title, author, current chapter or section, a Markdown book description, a Markdown description of current learning/work based on the book, optional external reference URL, optional temporary HTTPS cover-image URL, display order, and active state. |
+| READ-002 | P0 | Each entry must support title, author, current chapter or section, a Markdown book description, a Markdown description of current learning/work based on the book, optional external reference URL, optional uploaded cover image, display order, and active state. |
 | READ-003 | P0 | The owner must be able to connect and disconnect an entry. Disconnecting must immediately remove it from public views while preserving it privately unless explicitly deleted. |
 | READ-004 | P0 | The public product must not present inactive records as a completed-book history. |
 | READ-005 | P0 | The section must provide a thoughtful empty state when no books are active. |
@@ -183,7 +183,7 @@ Priority labels:
 | ID | Priority | Requirement |
 | --- | --- | --- |
 | CERT-001 | P0 | Visitors must be able to browse published certifications with title, issuer, issue date, optional credential identifier, optional verification URL, context/description, and certificate image. |
-| CERT-002 | P0 | The owner must be able to configure and replace a temporary HTTPS certificate-image URL with descriptive alternative text. The existing PostgreSQL media relation remains the intended controlled-upload replacement. |
+| CERT-002 | P0 | The owner must be able to upload and replace a certificate image with descriptive alternative text. |
 | CERT-003 | P0 | Certification records must use draft/publish behavior. |
 | CERT-004 | P0 | The public UI must remain useful when a certification has no verification URL or credential identifier. |
 | CERT-005 | P0 | Certificate images must have descriptive alternative text and a controlled full-size viewing experience. |
@@ -193,7 +193,7 @@ Priority labels:
 | ID | Priority | Requirement |
 | --- | --- | --- |
 | BLOG-001 | P0 | Visitors must be able to browse published posts in reverse publication order and open stable post detail pages. |
-| BLOG-002 | P0 | Posts must support title, slug, excerpt, Markdown body, draft/published/archived status, publication date, optional temporary HTTPS cover-image URL, and SEO metadata. |
+| BLOG-002 | P0 | Posts must support title, slug, excerpt, Markdown body, draft/published/archived status, publication date, optional uploaded cover image, and SEO metadata. |
 | BLOG-003 | P0 | Blog Markdown must support headings, lists, links, blockquotes, tables, code blocks, and inline code. |
 | BLOG-004 | P0 | Draft posts must not appear in public lists, route resolution, sitemap output, feeds, or public metadata. |
 | BLOG-005 | P1 | Blog tags, estimated reading time, and an RSS feed may be introduced after core publishing is stable. |

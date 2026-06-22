@@ -108,6 +108,9 @@ export function getAdminProject(id: string) {
   return db.project.findUnique({
     where: { id },
     include: {
+      coverImage: {
+        select: { altText: true },
+      },
       categories: {
         orderBy: { displayOrder: "asc" },
         select: { categoryId: true },
@@ -126,4 +129,3 @@ export function getProjectCategories() {
 export type PublicProjectCard = Awaited<
   ReturnType<typeof getPublicProjects>
 >[number];
-

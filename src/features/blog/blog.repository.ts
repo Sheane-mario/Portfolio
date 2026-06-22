@@ -42,7 +42,14 @@ export function getAdminBlogPosts() {
 }
 
 export function getAdminBlogPost(id: string) {
-  return db.blogPost.findUnique({ where: { id } });
+  return db.blogPost.findUnique({
+    where: { id },
+    include: {
+      coverImage: {
+        select: { altText: true },
+      },
+    },
+  });
 }
 
 export type PublicBlogPostCard = Awaited<

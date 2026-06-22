@@ -42,6 +42,7 @@ export default async function EditProjectPage({
 
   const editorValue: ProjectEditorValue = {
     ...project,
+    coverImageAltText: project.coverImage?.altText ?? "",
     categoryIds: project.categories.map((item) => item.categoryId),
   };
 
@@ -88,4 +89,3 @@ export default async function EditProjectPage({
     </section>
   );
 }
-

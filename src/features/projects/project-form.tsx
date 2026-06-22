@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { MarkdownEditor } from "@/components/content/markdown-editor";
+import { ImageUploader } from "@/features/media/image-uploader";
 import { saveProjectAction } from "@/features/projects/project.actions";
 import {
   initialProjectFormState,
@@ -19,6 +20,7 @@ export type ProjectEditorValue = {
   repositoryUrl: string | null;
   demoUrl: string | null;
   coverImageUrl: string | null;
+  coverImageAltText: string;
   technologies: string[];
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   isFeatured: boolean;
@@ -295,37 +297,16 @@ export function ProjectForm({
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="admin-field">
-            <label htmlFor="coverImageUrl">Cover image URL</label>
-            <input
-              id="coverImageUrl"
-              name="coverImageUrl"
-              type="url"
-              value={coverImageUrl}
-              maxLength={2048}
-              onChange={(event) => setCoverImageUrl(event.target.value)}
-            />
-            <p className="admin-field-description">
-              Temporary HTTPS URL support until database media uploads land.
-            </p>
-            <FieldError errors={errors} name="coverImageUrl" />
-          </div>
-          <div className="aspect-video overflow-hidden border border-zinc-800 bg-zinc-950">
-            {coverImageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={coverImageUrl}
-                alt="Cover preview"
-                className="size-full object-cover"
-              />
-            ) : (
-              <div className="grid size-full place-items-center text-sm text-zinc-500">
-                Cover preview
-              </div>
-            )}
-          </div>
-        </div>
+        <input type="hidden" name="coverImageUrl" value={coverImageUrl} />
+        <ImageUploader
+          target="PROJECT"
+          recordId={project.id}
+          currentUrl={coverImageUrl}
+          previewAlt="Project cover preview"
+          altText={project.coverImageAltText}
+          onUploaded={(url) => setCoverImageUrl(url)}
+        />
+        <FieldError errors={errors} name="coverImageUrl" />
       </fieldset>
 
       <div className="admin-field">

@@ -471,9 +471,8 @@ persisted Markdown value.
 - Replacement UI keeps the current active image visible until save succeeds.
 - Certification images use `object-fit: contain`; profile images use a controlled portrait crop in presentation without mutating the source.
 - A remove action clearly describes the resulting fallback.
-- Until controlled certificate uploads are implemented, certification editors
-  accept an HTTPS image URL plus required descriptive alt text. Public cards
-  use the same contained preview and provide a full-size external image link.
+- Certification editors use the shared UploadThing control with required
+  descriptive alt text. Public cards use the contained preview treatment.
 
 ## 18. Public page motifs
 

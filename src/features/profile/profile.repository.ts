@@ -7,6 +7,11 @@ export const PROFILE_KEY = "default";
 export function getProfile() {
   return db.profile.findUnique({
     where: { key: PROFILE_KEY },
+    include: {
+      profileImage: {
+        select: { altText: true },
+      },
+    },
   });
 }
 
@@ -22,4 +27,3 @@ export function getAdminEducation() {
     orderBy: [{ displayOrder: "asc" }, { id: "asc" }],
   });
 }
-

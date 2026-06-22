@@ -21,6 +21,7 @@ const newReadingEntry: ReadingEditorValue = {
   learningContext: null,
   referenceUrl: null,
   coverImageUrl: null,
+  coverImageAltText: "",
   isActive: true,
   displayOrder: 0,
   version: 0,
@@ -81,7 +82,12 @@ export default async function AdminReadingPage() {
                   </span>
                 </summary>
                 <div className="mt-6 grid gap-6">
-                  <ReadingForm book={book} />
+                  <ReadingForm
+                    book={{
+                      ...book,
+                      coverImageAltText: book.coverImage?.altText ?? "",
+                    }}
+                  />
                   <ReadingControls
                     id={book.id}
                     version={book.version}

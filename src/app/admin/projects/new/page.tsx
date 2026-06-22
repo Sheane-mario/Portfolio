@@ -20,6 +20,7 @@ const newProject: ProjectEditorValue = {
   repositoryUrl: null,
   demoUrl: null,
   coverImageUrl: null,
+  coverImageAltText: "",
   technologies: [],
   status: "DRAFT",
   isFeatured: false,
@@ -51,4 +52,3 @@ export default async function NewProjectPage() {
     </section>
   );
 }
-

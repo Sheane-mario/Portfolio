@@ -25,10 +25,12 @@ export default async function AdminProfilePage() {
       <ProfileForm
         profile={{
           fullName: profile?.fullName ?? "",
+          id: profile?.id,
           professionalHeadline: profile?.professionalHeadline ?? "",
           shortBio: profile?.shortBio ?? "",
           location: profile?.location ?? null,
           profileImageUrl: profile?.profileImageUrl ?? null,
+          profileImageAltText: profile?.profileImage?.altText ?? "",
           mainInterests: profile?.mainInterests ?? [],
           version: profile?.version ?? 0,
         }}

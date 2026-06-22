@@ -431,6 +431,7 @@ version and resequences the affected collection transactionally.
 | `learningContext` | nullable text | No | Markdown description of current work or learning based on the book |
 | `referenceUrl` | nullable string | No | HTTPS only |
 | `coverImageUrl` | nullable string | No | Temporary HTTPS-only bridge until controlled media upload is implemented |
+| `coverImageId` | nullable UUID | No | Relation to `MediaAsset` for an uploaded cover |
 | `isActive` | boolean | Yes | Connect/disconnect state |
 | `displayOrder` | integer | Yes | |
 | audit/version fields | — | Yes | |
@@ -556,6 +557,8 @@ publication are outside v1.
 | `checksumSha256` | string | Yes | Lowercase hex SHA-256 |
 | `originalFilename` | nullable string | No | Metadata only; sanitized for display |
 | `altText` | text | Yes | Required meaningful text unless explicitly decorative |
+| `hostedUrl` | nullable string | No | UploadThing public URL for uploaded assets |
+| `storageKey` | nullable string | No | Unique UploadThing key used for replacement cleanup |
 | `binaryData` | bytes / PostgreSQL `bytea` | Yes | Never selected in ordinary content queries |
 | `createdAt` | timestamp | Yes | |
 | `updatedAt` | timestamp | Yes | |
@@ -609,6 +612,7 @@ Project 0..1 ── 1 MediaAsset (cover image)
 
 Certification 1 ── 1 MediaAsset (required when published)
 BlogPost 0..1 ── 1 MediaAsset (cover image)
+CurrentReading 0..1 ── 1 MediaAsset (cover image)
 
 AboutSection, Education, ExternalProfile, CurrentReading,
 MathJournalEntry are independently owner-managed collections.
