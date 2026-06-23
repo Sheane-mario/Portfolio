@@ -14,6 +14,12 @@ import {
   SocialLinkProvider,
 } from "../src/generated/prisma/client";
 
+if (process.env.NODE_ENV === "production") {
+  throw new Error(
+    "Development seed cannot run in production. It contains placeholder fixtures that may overwrite existing portfolio content.",
+  );
+}
+
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {

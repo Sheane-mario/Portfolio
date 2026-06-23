@@ -559,7 +559,7 @@ publication are outside v1.
 | `altText` | text | Yes | Required meaningful text unless explicitly decorative |
 | `hostedUrl` | nullable string | No | UploadThing public URL for uploaded assets |
 | `storageKey` | nullable string | No | Unique UploadThing key used for replacement cleanup |
-| `binaryData` | bytes / PostgreSQL `bytea` | Yes | Never selected in ordinary content queries |
+| `binaryData` | nullable bytes / PostgreSQL `bytea` | No | Legacy compatibility only; new UploadThing-backed records leave it null |
 | `createdAt` | timestamp | Yes | |
 | `updatedAt` | timestamp | Yes | |
 
@@ -589,15 +589,10 @@ Reference policy:
 
 ### 13.3 Public media authorization
 
-`GET /media/[id]` returns bytes only if:
-
-- The asset is the profile image of the public singleton profile; or
-- It is referenced by a `PUBLISHED` project, certification, or blog post; or
-- The requester is the authenticated owner.
-
-Unknown, private, and unauthorized asset IDs should use indistinguishable not-found responses.
-
-Metadata lookup and binary fetch should be separated so list pages do not load `bytea`.
+New media is delivered through its UploadThing hosted URL. The application
+does not expose a database-backed `/media/[id]` route. Legacy `binaryData`
+remains nullable during the compatibility period and is not selected by
+ordinary application queries.
 
 ## 14. Relationship summary
 
@@ -644,7 +639,7 @@ Every public detail lookup must include both slug and `status = PUBLISHED` in th
 ### 16.2 Public collection
 
 - Select only fields needed for cards.
-- Never select `MediaAsset.binaryData`.
+- Never select `MediaAsset.binaryData` in ordinary application queries.
 - Use deterministic ordering.
 - Apply `status = PUBLISHED` or `isActive = true` in the database predicate.
 

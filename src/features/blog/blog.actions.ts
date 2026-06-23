@@ -5,6 +5,10 @@ import { redirect } from "next/navigation";
 
 import type { BlogFormState } from "@/features/blog/blog-form-state";
 import {
+  deleteMediaAssetIfUnreferenced,
+  deleteRemoteMediaFile,
+} from "@/features/media/media-cleanup";
+import {
   blogFormSchema,
   blogIdentitySchema,
   type BlogFormValues,
@@ -184,18 +188,32 @@ export async function deleteBlogPostAction(formData: FormData) {
 
   if (!parsed.success) redirect("/admin/blog?error=invalid-delete");
 
-  const existing = await db.blogPost.findUnique({
-    where: { id: parsed.data.id },
-    select: { slug: true },
-  });
-  const deleted = await db.blogPost.deleteMany({
-    where: { id: parsed.data.id, version: parsed.data.version },
+  const deleted = await db.$transaction(async (transaction) => {
+    const claimed = await transaction.blogPost.updateMany({
+      where: { id: parsed.data.id, version: parsed.data.version },
+      data: { version: { increment: 1 } },
+    });
+    if (claimed.count !== 1) return null;
+
+    const post = await transaction.blogPost.findUniqueOrThrow({
+      where: { id: parsed.data.id },
+      select: { slug: true, coverImageId: true },
+    });
+
+    await transaction.blogPost.delete({ where: { id: parsed.data.id } });
+    const storageKey = await deleteMediaAssetIfUnreferenced(
+      transaction,
+      post.coverImageId,
+    );
+
+    return { slug: post.slug, storageKey };
   });
 
-  if (deleted.count !== 1) {
+  if (!deleted) {
     redirect("/admin/blog?error=stale-delete");
   }
 
-  revalidateBlogRoutes(existing?.slug);
+  await deleteRemoteMediaFile(deleted.storageKey);
+  revalidateBlogRoutes(deleted.slug);
   redirect("/admin/blog?deleted=1");
 }

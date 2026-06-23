@@ -373,7 +373,7 @@ model MediaAsset {
   altText               String         @db.VarChar(500)
   hostedUrl             String?        @db.VarChar(2048)
   storageKey            String?        @unique @db.VarChar(255)
-  binaryData            Bytes          @db.ByteA
+  binaryData            Bytes?         @db.ByteA
   createdAt             DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt             DateTime       @updatedAt @db.Timestamptz(3)
   profileImageFor       Profile?       @relation("ProfileImage")

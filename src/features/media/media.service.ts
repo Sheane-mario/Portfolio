@@ -7,11 +7,15 @@ import sharp, { type Metadata } from "sharp";
 import { UTApi, UploadThingError } from "uploadthing/server";
 
 import { ImageFormat } from "@/generated/prisma/client";
-import type { UploadImageInput } from "@/features/media/media.schemas";
+import {
+  IMAGE_SIZE_ERROR_MESSAGE,
+  MAX_IMAGE_BYTES,
+  type UploadImageInput,
+} from "@/features/media/media.schemas";
 import { PROFILE_KEY } from "@/features/profile/profile.repository";
 import { db } from "@/lib/db";
+import { getServerEnvironment } from "@/lib/env";
 
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MIN_IMAGE_DIMENSION = 64;
 const MAX_IMAGE_DIMENSION = 8_000;
 
@@ -33,7 +37,7 @@ async function inspectImage(buffer: Buffer, declaredMimeType: string) {
   if (buffer.byteLength > MAX_IMAGE_BYTES) {
     throw new UploadThingError({
       code: "BAD_REQUEST",
-      message: "Images must be 5 MB or smaller.",
+      message: IMAGE_SIZE_ERROR_MESSAGE,
     });
   }
 
@@ -91,7 +95,9 @@ async function deleteUploadThingFile(storageKey: string | null | undefined) {
   if (!storageKey) return;
 
   try {
-    await new UTApi().deleteFiles(storageKey);
+    await new UTApi({
+      token: getServerEnvironment().UPLOADTHING_TOKEN,
+    }).deleteFiles(storageKey);
   } catch (error) {
     console.error("UploadThing cleanup failed.", error);
   }
@@ -168,7 +174,6 @@ export async function persistUploadedImage({
           altText: input.altText,
           hostedUrl: file.ufsUrl,
           storageKey: file.key,
-          binaryData: buffer,
         },
         select: { id: true },
       });

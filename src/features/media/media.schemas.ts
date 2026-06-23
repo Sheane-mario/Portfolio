@@ -1,6 +1,10 @@
 import { z } from "zod";
 
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const MAX_IMAGE_SIZE_MB = 5;
+export const MAX_IMAGE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
+export const MAX_IMAGE_SIZE_LABEL = `${MAX_IMAGE_SIZE_MB} MB`;
+export const UPLOADTHING_MAX_IMAGE_SIZE = `${MAX_IMAGE_SIZE_MB}MB` as const;
+export const IMAGE_SIZE_ERROR_MESSAGE = `Images must be ${MAX_IMAGE_SIZE_LABEL} or smaller.`;
 export const ACCEPTED_IMAGE_TYPES = [
   "image/jpeg",
   "image/png",
@@ -12,7 +16,7 @@ export function validateImageSelection(file: { type: string; size: number }) {
     return "Choose a JPEG, PNG, or WebP image.";
   }
   if (file.size > MAX_IMAGE_BYTES) {
-    return "Choose an image that is 5 MB or smaller.";
+    return IMAGE_SIZE_ERROR_MESSAGE;
   }
   return null;
 }

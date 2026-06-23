@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 
 import type { ReadingFormState } from "@/features/reading/reading-form-state";
 import {
+  deleteMediaAssetIfUnreferenced,
+  deleteRemoteMediaFile,
+} from "@/features/media/media-cleanup";
+import {
   readingFormSchema,
   readingIdentitySchema,
   readingVisibilitySchema,
@@ -157,8 +161,29 @@ export async function deleteReadingAction(formData: FormData) {
 
   if (!parsed.success || !parsed.data.id) return;
 
-  await db.currentBook.deleteMany({
-    where: { id: parsed.data.id, version: parsed.data.version },
+  const deleted = await db.$transaction(async (transaction) => {
+    const claimed = await transaction.currentBook.updateMany({
+      where: { id: parsed.data.id, version: parsed.data.version },
+      data: { version: { increment: 1 } },
+    });
+    if (claimed.count !== 1) return { deleted: false, storageKey: null };
+
+    const book = await transaction.currentBook.findUniqueOrThrow({
+      where: { id: parsed.data.id },
+      select: { coverImageId: true },
+    });
+
+    await transaction.currentBook.delete({ where: { id: parsed.data.id } });
+    const storageKey = await deleteMediaAssetIfUnreferenced(
+      transaction,
+      book.coverImageId,
+    );
+
+    return { deleted: true, storageKey };
   });
+
+  if (!deleted.deleted) return;
+
+  await deleteRemoteMediaFile(deleted.storageKey);
   revalidateReadingRoutes();
 }

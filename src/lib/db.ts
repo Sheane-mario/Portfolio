@@ -1,20 +1,17 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient } from "@/generated/prisma/client";
+import { getServerEnvironment } from "@/lib/env";
 
 const createPrismaClient = () => {
-  const connectionString = process.env.DATABASE_URL;
+  const environment = getServerEnvironment();
 
-  if (!connectionString) {
-    throw new Error("DATABASE_URL is not configured.");
-  }
-
-  const adapter = new PrismaPg({ connectionString });
+  const adapter = new PrismaPg({ connectionString: environment.DATABASE_URL });
 
   return new PrismaClient({
     adapter,
     log:
-      process.env.NODE_ENV === "development"
+      environment.NODE_ENV === "development"
         ? ["query", "info", "warn", "error"]
         : ["error"],
   });
@@ -26,6 +23,6 @@ const globalForPrisma = globalThis as unknown as {
 
 export const db = globalForPrisma.prisma ?? createPrismaClient();
 
-if (process.env.NODE_ENV !== "production") {
+if (getServerEnvironment().NODE_ENV !== "production") {
   globalForPrisma.prisma = db;
 }

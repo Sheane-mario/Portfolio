@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import "katex/dist/katex.min.css";
 import "@/styles/globals.css";
+import { getServerEnvironment } from "@/lib/env";
+
+const environment = getServerEnvironment();
 
 export const metadata: Metadata = {
+  metadataBase: new URL(environment.CANONICAL_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Technical Portfolio",
     template: "%s — Technical Portfolio",

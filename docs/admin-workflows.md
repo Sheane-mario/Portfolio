@@ -232,8 +232,9 @@ Because v1 has one owner, conflicts are uncommon but still possible across tabs/
 ### 8.2 Upload initial profile image
 
 `/admin/profile` uploads images through the protected UploadThing endpoint.
-The completion callback verifies the hosted bytes, records metadata and a
-binary copy in `MediaAsset`, and writes the hosted URL to `Profile`.
+The completion callback verifies the hosted bytes, records trusted metadata
+and the UploadThing storage reference in `MediaAsset`, and writes the hosted
+URL to `Profile`. The temporary validation buffer is not persisted.
 
 1. Owner selects JPEG, PNG, or WebP.
 2. Client shows filename, size, local preview, and alt-text field.
@@ -245,7 +246,7 @@ binary copy in `MediaAsset`, and writes the hosted URL to `Profile`.
    - rejects animation/unsupported format,
    - validates dimensions,
    - calculates SHA-256,
-   - stores bytes and metadata,
+   - stores metadata, checksum, hosted URL, and storage key,
    - links the new asset to `SiteProfile` in a transaction.
 4. Public media/profile caches are invalidated.
 

@@ -5,6 +5,10 @@ import { redirect } from "next/navigation";
 
 import type { CertificationFormState } from "@/features/certifications/certification-form-state";
 import {
+  deleteMediaAssetIfUnreferenced,
+  deleteRemoteMediaFile,
+} from "@/features/media/media-cleanup";
+import {
   certificationFormSchema,
   certificationIdentitySchema,
   type CertificationFormValues,
@@ -197,14 +201,33 @@ export async function deleteCertificationAction(formData: FormData) {
     redirect("/admin/certifications?error=invalid-delete");
   }
 
-  const deleted = await db.certification.deleteMany({
-    where: { id: parsed.data.id, version: parsed.data.version },
+  const deleted = await db.$transaction(async (transaction) => {
+    const claimed = await transaction.certification.updateMany({
+      where: { id: parsed.data.id, version: parsed.data.version },
+      data: { version: { increment: 1 } },
+    });
+    if (claimed.count !== 1) return null;
+
+    const certification = await transaction.certification.findUniqueOrThrow({
+      where: { id: parsed.data.id },
+      select: { imageId: true },
+    });
+
+    await transaction.certification.delete({
+      where: { id: parsed.data.id },
+    });
+    const storageKey = await deleteMediaAssetIfUnreferenced(
+      transaction,
+      certification.imageId,
+    );
+    return { deleted: true, storageKey };
   });
 
-  if (deleted.count !== 1) {
+  if (!deleted) {
     redirect("/admin/certifications?error=stale-delete");
   }
 
+  await deleteRemoteMediaFile(deleted.storageKey);
   revalidateCertificationRoutes();
   redirect("/admin/certifications?deleted=1");
 }

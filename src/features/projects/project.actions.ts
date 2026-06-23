@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { ProjectStatus, type Prisma } from "@/generated/prisma/client";
+import {
+  deleteMediaAssetIfUnreferenced,
+  deleteRemoteMediaFile,
+} from "@/features/media/media-cleanup";
 import type { ProjectFormState } from "@/features/projects/project-form-state";
 import {
   projectFormSchema,
@@ -280,19 +284,32 @@ export async function deleteProjectAction(formData: FormData) {
     redirect("/admin/projects?error=invalid-delete");
   }
 
-  const existing = await db.project.findUnique({
-    where: { id: parsed.data.id },
-    select: { slug: true },
+  const deleted = await db.$transaction(async (transaction) => {
+    const claimed = await transaction.project.updateMany({
+      where: { id: parsed.data.id, version: parsed.data.version },
+      data: { version: { increment: 1 } },
+    });
+    if (claimed.count !== 1) return null;
+
+    const project = await transaction.project.findUniqueOrThrow({
+      where: { id: parsed.data.id },
+      select: { slug: true, coverImageId: true },
+    });
+
+    await transaction.project.delete({ where: { id: parsed.data.id } });
+    const storageKey = await deleteMediaAssetIfUnreferenced(
+      transaction,
+      project.coverImageId,
+    );
+
+    return { slug: project.slug, storageKey };
   });
 
-  const deleted = await db.project.deleteMany({
-    where: { id: parsed.data.id, version: parsed.data.version },
-  });
-
-  if (deleted.count !== 1) {
+  if (!deleted) {
     redirect("/admin/projects?error=stale-delete");
   }
 
-  revalidateProjectRoutes(existing?.slug);
+  await deleteRemoteMediaFile(deleted.storageKey);
+  revalidateProjectRoutes(deleted.slug);
   redirect("/admin/projects?deleted=1");
 }

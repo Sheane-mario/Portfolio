@@ -11,20 +11,24 @@ adapter, and authorizes access by exact verified-email allowlisting.
 | Variable | Purpose |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection used by Prisma and Auth.js |
+| `CANONICAL_URL` | Public site origin. Required and HTTPS-only in production |
 | `AUTH_SECRET` | Auth.js cookie/session cryptographic secret; use at least 32 random characters |
 | `AUTH_GITHUB_ID` | GitHub OAuth application client ID |
 | `AUTH_GITHUB_SECRET` | GitHub OAuth application client secret |
 | `AUTH_TRUST_HOST` | Allows Auth.js to trust the deployment's forwarded host headers; configure only behind a trusted host/proxy |
 | `ADMIN_EMAIL` | The single administrator's verified GitHub email address |
+| `UPLOADS_ENABLED` | Enables protected image uploads; defaults to `true` |
+| `UPLOADTHING_TOKEN` | Required when uploads are enabled |
 
-The GitHub OAuth callback URL is:
+The GitHub OAuth callback URL is the configured `CANONICAL_URL` followed by:
 
 ```text
-http://localhost:3000/api/auth/callback/github
+/api/auth/callback/github
 ```
 
-Use the production origin instead of `http://localhost:3000` for the
-production OAuth application.
+For local development this is normally
+`http://localhost:3000/api/auth/callback/github`. Register the HTTPS
+production URL in the production GitHub OAuth application.
 
 ## Authorization policy
 

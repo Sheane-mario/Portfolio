@@ -9,18 +9,22 @@ import {
   isAdminEmail,
   isAdminSession,
 } from "@/lib/auth/admin";
-import { getAuthEnvironment } from "@/lib/auth/environment";
 import { hasVerifiedGitHubAdminEmail } from "@/lib/auth/github";
+import { getServerEnvironment } from "@/lib/env";
 
-const environment = getAuthEnvironment();
+const environment = getServerEnvironment();
 
 export const { auth, handlers, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(db),
+  secret: environment.AUTH_SECRET,
+  trustHost: environment.AUTH_TRUST_HOST,
   session: {
     strategy: "database",
   },
   providers: [
     GitHub({
+      clientId: environment.AUTH_GITHUB_ID,
+      clientSecret: environment.AUTH_GITHUB_SECRET,
       authorization: {
         params: {
           scope: "read:user user:email",

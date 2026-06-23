@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { clearSession, signInWithGitHub } from "@/app/login/actions";
 import { isAdminSession, parseCallbackPath } from "@/lib/auth/admin";
-import { getAuthEnvironment } from "@/lib/auth/environment";
+import { getServerEnvironment } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Admin sign in — Portfolio CMS",
@@ -29,7 +29,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     auth(),
   ]);
   const safeCallbackUrl = parseCallbackPath(callbackUrl);
-  const { ADMIN_EMAIL } = getAuthEnvironment();
+  const { ADMIN_EMAIL } = getServerEnvironment();
   const isAdmin = isAdminSession(session, ADMIN_EMAIL);
 
   if (isAdmin) {

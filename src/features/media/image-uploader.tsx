@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 
 import {
+  MAX_IMAGE_SIZE_LABEL,
   type MediaTarget,
   validateImageSelection,
 } from "@/features/media/media.schemas";
@@ -132,7 +133,8 @@ export function ImageUploader({
             onChange={(event) => chooseFile(event.target.files?.[0] ?? null)}
           />
           <p className="admin-field-description">
-            JPEG, PNG, or WebP. Maximum 5 MB. Minimum 64 × 64 pixels.
+            JPEG, PNG, or WebP. Maximum {MAX_IMAGE_SIZE_LABEL}. Minimum 64 × 64
+            pixels.
             {!canUploadToRecord ? " Save this record before uploading." : ""}
           </p>
         </div>
