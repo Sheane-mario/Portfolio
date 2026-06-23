@@ -24,6 +24,11 @@ The default runtime command is `node server.js` on `0.0.0.0:3000`.
 Runtime secrets must be injected by the deployment platform or Compose; `.env`
 files are excluded from the Docker build context.
 
+`GET /api/health` performs a minimal database readiness query. It returns
+HTTP 200 with `{"status":"ok"}` when PostgreSQL is reachable and HTTP 503
+with a generic unavailable status otherwise. The endpoint does not expose
+connection details or error messages.
+
 The separate `migrator` target contains Prisma CLI, schema, and committed
 migrations:
 
@@ -37,6 +42,65 @@ docker run --rm \
 Replace every example credential. The migration container runs
 `npm run db:migrate:deploy` only when explicitly started; migrations are never
 executed during image build or application startup.
+
+## Local production testing with Docker Compose
+
+Copy `.env.example` to the ignored `.env` file and replace every secret
+placeholder. In particular, set `POSTGRES_PASSWORD`, the Auth.js/GitHub
+settings, and UploadThing settings if uploads are enabled.
+
+Start PostgreSQL and the production standalone web image:
+
+```bash
+docker compose up --build -d
+```
+
+The stack:
+
+- runs PostgreSQL 16 with data persisted in the `postgres_data` named volume;
+- waits for `pg_isready` before starting the web container;
+- connects the web container to PostgreSQL using the `postgres` service
+  hostname;
+- exposes only the web service at `http://localhost:3000`; and
+- loads runtime settings from the ignored `.env` file.
+
+The committed Compose configuration does not contain real credentials.
+`POSTGRES_PASSWORD` is required. Use an URL-safe local password because Compose
+also embeds it in `DATABASE_URL`.
+
+The application enforces an HTTPS canonical origin in production.
+`COMPOSE_CANONICAL_URL` therefore defaults to `https://localhost:3000`, even
+though this two-service local stack exposes plain HTTP directly. For OAuth or
+canonical-URL testing, place a local TLS reverse proxy in front of the web
+service and set `COMPOSE_CANONICAL_URL` to that HTTPS origin.
+
+Apply committed migrations explicitly before testing database-backed pages:
+
+```bash
+docker build --target migrator -t portfolio-cms-migrator .
+docker run --rm \
+  --network portfolio_project_default \
+  --env-file .env \
+  --env DATABASE_URL="postgresql://portfolio_user:replace-with-compose-password@postgres:5432/portfolio_cms?schema=public" \
+  portfolio-cms-migrator
+```
+
+The default Compose network name is derived from the directory. If Compose
+reports a different network name, inspect it with `docker network ls` and use
+that value. Replace the example credentials with the same URL-safe values used
+by the PostgreSQL service.
+
+Stop the stack without deleting PostgreSQL data:
+
+```bash
+docker compose down
+```
+
+Delete the local database volume only when an intentional reset is wanted:
+
+```bash
+docker compose down --volumes
+```
 
 ## PostgreSQL connection URLs
 
