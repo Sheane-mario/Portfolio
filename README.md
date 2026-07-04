@@ -3,6 +3,8 @@
 A personal portfolio and content management system built with Next.js App
 Router, TypeScript, Tailwind CSS, Prisma ORM, and PostgreSQL.
 
+Deployed live at: [https://mario-portfolio-gilt.vercel.app/](https://mario-portfolio-gilt.vercel.app/)
+
 ## Runtime requirements
 
 Use Node.js `24.17.0`. npm `11.13.0` is the pinned package-manager version;
