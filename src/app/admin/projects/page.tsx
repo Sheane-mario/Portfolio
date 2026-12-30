@@ -42,12 +42,20 @@ export default async function AdminProjectsPage({
             studies.
           </p>
         </div>
-        <Link
-          href="/admin/projects/new"
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-emerald-300 px-5 py-3 text-sm font-semibold text-zinc-950"
-        >
-          New project
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/admin/project-categories"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-100 hover:bg-zinc-900"
+          >
+            Manage categories
+          </Link>
+          <Link
+            href="/admin/projects/new"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-emerald-300 px-5 py-3 text-sm font-semibold text-zinc-950"
+          >
+            New project
+          </Link>
+        </div>
       </div>
 
       {messages.deleted ? (
