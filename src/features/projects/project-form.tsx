@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { MarkdownEditor } from "@/components/content/markdown-editor";
@@ -69,14 +70,48 @@ export function ProjectForm({
   const [title, setTitle] = useState(project.title);
   const [slug, setSlug] = useState(project.slug);
   const [slugEdited, setSlugEdited] = useState(Boolean(project.id));
+  const [summary, setSummary] = useState(project.summary ?? "");
   const [markdown, setMarkdown] = useState(
     project.descriptionMarkdown ?? "",
   );
   const [coverImageUrl, setCoverImageUrl] = useState(
     project.coverImageUrl ?? "",
   );
+  const [repositoryUrl, setRepositoryUrl] = useState(
+    project.repositoryUrl ?? "",
+  );
+  const [demoUrl, setDemoUrl] = useState(project.demoUrl ?? "");
+  const [technologies, setTechnologies] = useState(
+    project.technologies.join("\n"),
+  );
+  const [seoTitle, setSeoTitle] = useState(project.seoTitle ?? "");
+  const [seoDescription, setSeoDescription] = useState(
+    project.seoDescription ?? "",
+  );
   const [status, setStatus] = useState(project.status);
+  const [displayOrder, setDisplayOrder] = useState(
+    String(project.displayOrder),
+  );
+  const [isFeatured, setIsFeatured] = useState(project.isFeatured);
+  const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>(
+    project.categoryIds,
+  );
   const currentVersion = state?.version ?? project.version;
+
+  const selectableCategories = categories.filter(
+    (category) =>
+      category.isActive || selectedCategoryIds.includes(category.id),
+  );
+
+  function toggleCategory(categoryId: string, checked: boolean) {
+    setSelectedCategoryIds((current) =>
+      checked
+        ? current.includes(categoryId)
+          ? current
+          : [...current, categoryId]
+        : current.filter((id) => id !== categoryId),
+    );
+  }
 
   useEffect(() => {
     if (state?.status === "success") {
@@ -164,7 +199,8 @@ export function ProjectForm({
             <textarea
               id="summary"
               name="summary"
-              defaultValue={project.summary ?? ""}
+              value={summary}
+              onChange={(event) => setSummary(event.target.value)}
               maxLength={500}
               rows={4}
             />
@@ -204,7 +240,8 @@ export function ProjectForm({
               name="displayOrder"
               type="number"
               min={0}
-              defaultValue={project.displayOrder}
+              value={displayOrder}
+              onChange={(event) => setDisplayOrder(event.target.value)}
             />
           </div>
 
@@ -212,36 +249,61 @@ export function ProjectForm({
             <input
               name="isFeatured"
               type="checkbox"
-              defaultChecked={project.isFeatured}
+              checked={isFeatured}
+              onChange={(event) => setIsFeatured(event.target.checked)}
             />
             Feature on the homepage
           </label>
 
           <div>
-            <p className="text-sm font-semibold text-zinc-100">Categories</p>
-            <div className="mt-3 grid gap-2">
-              {categories.map((category) => (
-                <label
-                  key={category.id}
-                  className="flex items-start gap-3 text-sm text-zinc-300"
-                >
-                  <input
-                    name="categoryIds"
-                    type="checkbox"
-                    value={category.id}
-                    defaultChecked={project.categoryIds.includes(category.id)}
-                  />
-                  <span>
-                    {category.name}
-                    {!category.isActive ? (
-                      <span className="ml-2 text-xs text-amber-300">
-                        inactive
-                      </span>
-                    ) : null}
-                  </span>
-                </label>
-              ))}
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-zinc-100">Categories</p>
+              <Link
+                href="/admin/project-categories"
+                className="text-xs font-medium text-emerald-300 underline underline-offset-4 hover:text-emerald-200"
+              >
+                Manage
+              </Link>
             </div>
+            {selectableCategories.length ? (
+              <div className="mt-3 grid gap-2">
+                {selectableCategories.map((category) => (
+                  <label
+                    key={category.id}
+                    className="flex items-start gap-3 text-sm text-zinc-300"
+                  >
+                    <input
+                      name="categoryIds"
+                      type="checkbox"
+                      value={category.id}
+                      checked={selectedCategoryIds.includes(category.id)}
+                      onChange={(event) =>
+                        toggleCategory(category.id, event.target.checked)
+                      }
+                    />
+                    <span>
+                      {category.name}
+                      {!category.isActive ? (
+                        <span className="ml-2 text-xs text-amber-300">
+                          inactive
+                        </span>
+                      ) : null}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-3 text-xs leading-5 text-amber-200">
+                No active categories exist yet.{" "}
+                <Link
+                  href="/admin/project-categories"
+                  className="font-semibold underline underline-offset-4"
+                >
+                  Create a category
+                </Link>{" "}
+                before publishing this project.
+              </p>
+            )}
             <FieldError errors={errors} name="categoryIds" />
           </div>
         </aside>
@@ -279,7 +341,8 @@ export function ProjectForm({
               id="repositoryUrl"
               name="repositoryUrl"
               type="url"
-              defaultValue={project.repositoryUrl ?? ""}
+              value={repositoryUrl}
+              onChange={(event) => setRepositoryUrl(event.target.value)}
               maxLength={2048}
             />
             <FieldError errors={errors} name="repositoryUrl" />
@@ -290,7 +353,8 @@ export function ProjectForm({
               id="demoUrl"
               name="demoUrl"
               type="url"
-              defaultValue={project.demoUrl ?? ""}
+              value={demoUrl}
+              onChange={(event) => setDemoUrl(event.target.value)}
               maxLength={2048}
             />
             <FieldError errors={errors} name="demoUrl" />
@@ -314,7 +378,8 @@ export function ProjectForm({
         <textarea
           id="technologies"
           name="technologies"
-          defaultValue={project.technologies.join("\n")}
+          value={technologies}
+          onChange={(event) => setTechnologies(event.target.value)}
           rows={5}
         />
         <p className="admin-field-description">
@@ -330,7 +395,8 @@ export function ProjectForm({
           <input
             id="seoTitle"
             name="seoTitle"
-            defaultValue={project.seoTitle ?? ""}
+            value={seoTitle}
+            onChange={(event) => setSeoTitle(event.target.value)}
             maxLength={70}
           />
           <FieldError errors={errors} name="seoTitle" />
@@ -340,7 +406,8 @@ export function ProjectForm({
           <textarea
             id="seoDescription"
             name="seoDescription"
-            defaultValue={project.seoDescription ?? ""}
+            value={seoDescription}
+            onChange={(event) => setSeoDescription(event.target.value)}
             maxLength={200}
             rows={3}
           />

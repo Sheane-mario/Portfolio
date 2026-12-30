@@ -126,6 +126,28 @@ export function getProjectCategories() {
   });
 }
 
+export function getAdminProjectCategories() {
+  return db.category.findMany({
+    orderBy: [{ displayOrder: "asc" }, { name: "asc" }, { id: "asc" }],
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      description: true,
+      displayOrder: true,
+      isActive: true,
+      version: true,
+      _count: {
+        select: { projects: true },
+      },
+    },
+  });
+}
+
+export type AdminProjectCategory = Awaited<
+  ReturnType<typeof getAdminProjectCategories>
+>[number];
+
 export type PublicProjectCard = Awaited<
   ReturnType<typeof getPublicProjects>
 >[number];
